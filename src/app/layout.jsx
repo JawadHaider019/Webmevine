@@ -112,7 +112,7 @@ export default function RootLayout({ children }) {
                   "description": "WebMavien is a premier web development agency specializing in AI-powered MVPs, SaaS platforms, and conversion-optimized websites delivered in 21 days."
                 },
                 {
-                  "@type": ["Organization", "ProfessionalService"],
+                  "@type": "Organization",
                   "@id": "https://webmavien.com/#organization",
                   "name": "WebMavien",
                   "url": "https://webmavien.com",

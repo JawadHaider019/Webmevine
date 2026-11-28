@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
 
   const canonicalUrl = `${SITE_URL}/casestudies/${study.slug}`;
   const ogImage = study.images?.main
-    ? `${SITE_URL}${study.images.main}`
+    ? `${SITE_URL}${encodeURI(study.images.main)}`
     : `${SITE_URL}/fav.png`;
 
   return {
@@ -77,7 +77,7 @@ export default async function CaseStudyDetailLayout({ children, params }) {
 
   const canonicalUrl = `${SITE_URL}/casestudies/${study.slug}`;
   const ogImage = study.images?.main
-    ? `${SITE_URL}${study.images.main}`
+    ? `${SITE_URL}${encodeURI(study.images.main)}`
     : `${SITE_URL}/fav.png`;
 
   const graph = [
@@ -106,39 +106,68 @@ export default async function CaseStudyDetailLayout({ children, params }) {
       ],
     },
     {
-      '@type': 'CreativeWork',
+      '@type': 'Article',
       '@id': `${canonicalUrl}#casestudy`,
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': canonicalUrl,
+      },
+      headline: study.seoTitle || `${study.title} Case Study`,
       name: study.seoTitle || `${study.title} Case Study`,
-      headline: `${study.title} — ${study.category}`,
-      description: study.metaDescription || study.fullDescription,
+      description: study.metaDescription || study.shortDescription || study.fullDescription,
       url: canonicalUrl,
-      image: ogImage,
-      genre: study.category,
-      keywords: (study.technologies || []).join(', '),
-      creator: {
+      image: [ogImage],
+      articleSection: study.category,
+      keywords: (study.keywords || study.technologies || []).join(', '),
+      datePublished: '2026-01-15T00:00:00.000Z',
+      dateModified: '2026-11-15T00:00:00.000Z',
+      author: {
         '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
         name: 'WebMavien',
         url: SITE_URL,
       },
-      ...(study.testimonial
-        ? {
-            review: {
-              '@type': 'Review',
-              reviewRating: {
-                '@type': 'Rating',
-                ratingValue: study.testimonial.rating || 5,
-                bestRating: 5,
-              },
-              author: {
-                '@type': 'Person',
-                name: study.founder?.name || study.testimonial.name,
-                jobTitle: study.founder?.title || study.testimonial.role,
-              },
-              reviewBody: study.testimonial.content,
-            },
-          }
-        : {}),
+      publisher: {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'WebMavien',
+        url: SITE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/logo.png`,
+        },
+      },
+      inLanguage: 'en-US',
     },
+    ...(study.testimonial
+      ? [
+          {
+            '@type': 'Review',
+            '@id': `${canonicalUrl}#review`,
+            name: `${study.title} Founder Review of WebMavien`,
+            reviewBody: study.testimonial.content,
+            datePublished: '2026-01-15',
+            author: {
+              '@type': 'Person',
+              name: study.founder?.name || study.testimonial.name,
+              jobTitle: study.founder?.title || study.testimonial.role,
+            },
+            itemReviewed: {
+              '@type': 'Organization',
+              '@id': `${SITE_URL}/#organization`,
+              name: 'WebMavien',
+              url: SITE_URL,
+              image: `${SITE_URL}/logo.png`,
+            },
+            reviewRating: {
+              '@type': 'Rating',
+              ratingValue: study.testimonial.rating || 5,
+              bestRating: 5,
+              worstRating: 1,
+            },
+          },
+        ]
+      : []),
   ];
 
   return (
