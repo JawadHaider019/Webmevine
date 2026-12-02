@@ -96,6 +96,7 @@ export default function RootLayout({ children }) {
         </noscript>
 
         <meta name="google-site-verification" content="6f__qaPJK4fGfUrDK255aelCxzz7nIitsVXRAa6OycM" />
+        <meta name="msvalidate.01" content="844AB22DD6CB09668938E15DF3BE488D" />
 
         {/* Rich @graph JSON-LD Schema Markup */}
         <script

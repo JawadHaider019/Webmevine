@@ -11,6 +11,7 @@ import { useSearchParams } from "next/navigation";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import FAQ from "@/components/FAQ";
 import { caseStudies } from "@/data/caseStudies";
+import { getAttribution, trackEvent } from "@/utils/analytics";
 
 const GOAL_LABELS = {
   "ai-saas": "AI / SaaS MVP",
@@ -74,6 +75,7 @@ export default function ContactPage() {
   }, []);
 
   const buildBriefMessage = () => {
+    const attr = getAttribution();
     return [
       `Hi WebMavien Team! Here is my quick project brief:`,
       `• Name: ${briefName || "Not provided"}`,
@@ -82,6 +84,9 @@ export default function ContactPage() {
       matchedProject ? `• Reference Case Study: ${matchedProject.title}` : null,
       `• Target Timeline: ${briefTimeline}`,
       `• Scope Summary: ${briefNotes || "Looking for technical guidance & 21-day roadmap."}`,
+      attr?.landing_page ? `• Landing Page: ${attr.landing_page}` : null,
+      attr?.referrer ? `• Referrer: ${attr.referrer}` : null,
+      attr?.utm_source ? `• UTM Source: ${attr.utm_source}` : null,
     ]
       .filter(Boolean)
       .join("\n");
@@ -89,6 +94,8 @@ export default function ContactPage() {
 
   const handleSendWhatsAppBrief = (e) => {
     e.preventDefault();
+    trackEvent("contact_form_submit", { method: "whatsapp", category: briefType });
+    trackEvent("whatsapp_click", { location: "contact_brief" });
     const url = `https://wa.me/447424672943?text=${encodeURIComponent(
       buildBriefMessage()
     )}`;
@@ -96,6 +103,8 @@ export default function ContactPage() {
   };
 
   const handleSendEmailBrief = () => {
+    trackEvent("contact_form_submit", { method: "email", category: briefType });
+    trackEvent("email_click", { location: "contact_brief" });
     const subject = encodeURIComponent(
       `Project Inquiry: ${briefType}${matchedProject ? ` (Ref: ${matchedProject.title})` : ""}`
     );

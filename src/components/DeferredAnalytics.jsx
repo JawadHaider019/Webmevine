@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Script from "next/script";
+import { captureAttribution } from "@/utils/analytics";
 
 // Loads Google Analytics, Meta Pixel and Microsoft Clarity only after the visitor
 // first interacts (scroll, pointer, touch, key) or after a short fallback delay.
@@ -14,6 +15,7 @@ export default function DeferredAnalytics() {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    captureAttribution();
     if (ready) return;
     const trigger = () => setReady(true);
     const timer = window.setTimeout(trigger, FALLBACK_DELAY_MS);

@@ -26,18 +26,22 @@ const MARQUEE_PARTNERS = [...ALL_PARTNERS, ...ALL_PARTNERS];
 function StatCounter({ target, suffix, label, delay = 0 }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
-  const [value, setValue] = useState(0);
+  // Initialize with final target so server-rendered HTML shows real numbers (100+, 99%)
+  const [value, setValue] = useState(target);
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!isInView || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
     let rafId;
-    const duration = 1200;
+    const duration = 900;
+    const startVal = Math.max(1, Math.round(target * 0.4));
     const start = performance.now();
 
     const tick = (now) => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
-      const next = Math.round(target * eased);
+      const next = Math.round(startVal + (target - startVal) * eased);
       setValue((prev) => (prev !== next ? next : prev));
       if (progress < 1) {
         rafId = window.requestAnimationFrame(tick);

@@ -326,10 +326,13 @@ export default function ArticleClientView({
               <div className="w-7 h-7 rounded-full bg-zinc-950 text-white font-bold flex items-center justify-center text-[11px] border border-red-500/30">
                 {authorInitials}
               </div>
-              <span className="font-semibold text-zinc-900 flex items-center gap-1">
-                {post.author || 'WebMavien Engineering Team'}
+              <Link
+                href={post.authorUrl || '/about/muhammad-ahmad'}
+                className="font-semibold text-zinc-900 hover:text-red-600 transition-colors flex items-center gap-1"
+              >
+                {post.author || 'Muhammad Ahmad'}
                 <ShieldCheck className="w-3.5 h-3.5 text-red-600" />
-              </span>
+              </Link>
             </div>
 
             {publishedDate && (
@@ -616,13 +619,12 @@ export default function ArticleClientView({
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <h3 className="font-['Marcellus'] font-bold text-zinc-950 text-base">
-                        {post.authorUrl ? (
-                          <Link href={post.authorUrl} className="hover:text-red-600 transition-colors">
-                            {post.author}
-                          </Link>
-                        ) : (
-                          post.author || 'WebMavien Engineering Team'
-                        )}
+                        <Link
+                          href={post.authorUrl || '/about/muhammad-ahmad'}
+                          className="hover:text-red-600 transition-colors"
+                        >
+                          {post.author || 'Muhammad Ahmad'}
+                        </Link>
                       </h3>
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-bold uppercase tracking-wider border border-red-200">
                         <CheckCircle2 className="w-3 h-3" /> Verified Author

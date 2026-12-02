@@ -1,6 +1,20 @@
 const SITE_URL = 'https://webmavien.com';
 
 export default function robots() {
+  const allowedPaths = [
+    '/',
+    '/about',
+    '/about/',
+    '/contact',
+    '/casestudies/',
+    '/blog/',
+    '/services',
+    '/services/',
+    '/process',
+    '/llms.txt',
+    '/llms-full.txt',
+  ];
+
   return {
     rules: [
       {
@@ -11,14 +25,20 @@ export default function robots() {
       {
         userAgent: [
           'Googlebot',
+          'Google-Extended',
+          'Bingbot',
           'Applebot',
           'Applebot-Extended',
           'OAI-SearchBot',
           'GPTBot',
+          'ChatGPT-User',
           'PerplexityBot',
+          'Perplexity-User',
           'ClaudeBot',
+          'Claude-SearchBot',
+          'Claude-User',
         ],
-        allow: ['/', '/casestudies/', '/blog/', '/services', '/process', '/llms.txt'],
+        allow: allowedPaths,
         disallow: ['/admin', '/api/'],
       },
     ],

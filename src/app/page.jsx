@@ -5,6 +5,7 @@ import Whyus from "@/components/Whyus";
 import CaseStudies from "@/components/CaseStudies";
 import Partners from "@/components/Partners";
 import Testimonials from "@/components/Testimonials";
+import LatestGuides from "@/components/LatestGuides";
 import FAQ from "@/components/FAQ";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <CaseStudies />
       <Partners />
       <Testimonials />
+      <LatestGuides />
       <FAQ />
     </>
   );

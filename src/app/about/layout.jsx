@@ -53,9 +53,10 @@ export default function AboutLayout({ children }) {
         '@type': 'Person',
         '@id': `${SITE_URL}/about#muhammad-ahmad`,
         name: 'Muhammad Ahmad',
-        jobTitle: 'Founder & CEO',
-        url: `${SITE_URL}/about`,
+        jobTitle: 'Founder & Lead Engineer (since 2020)',
+        url: `${SITE_URL}/about/muhammad-ahmad`,
         image: `${SITE_URL}/founder-webmavien.png`,
+        sameAs: ['https://www.linkedin.com/company/web-mavien'],
         description:
           'Founder of WebMavien with 8+ years of experience building React, Next.js and Bubble.io websites, SaaS MVPs and AI-powered platforms, with 100+ projects delivered.',
         worksFor: { '@id': `${SITE_URL}/#organization` },
