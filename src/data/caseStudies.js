@@ -434,4 +434,81 @@ export const caseStudies = [
     service: "Crowdfunding Platform Development, Wallet API Integration",
     industry: "Nonprofit, FinTech & Crowdfunding",
   },
+  {
+    id: 7,
+    slug: "cvb",
+    category: "B2B SaaS & Insurance Tech",
+    stackGroup: "React & Full-Stack",
+    title: "CVB",
+    seoTitle:
+      "CVB: Two Next.js Platforms for a German B2B Network | WebMavien",
+    metaDescription:
+      "How WebMavien built two Next.js platforms for the Caravan-Vermieter-Bund: CVB-Office, a rental back-office landing page with a CMS and CRM, and a live insurance tariff calculator.",
+    keywords: [
+      "Next.js B2B platform development",
+      "insurance calculator web development",
+      "custom CMS and CRM development",
+      "GDPR compliant website development Germany",
+      "WebMavien case study",
+    ],
+    timeline: "Two Platforms, Phased Delivery",
+    shortDescription:
+      "Two custom Next.js platforms for the Caravan-Vermieter-Bund: a rental back-office landing page with its own CMS and CRM, and a live insurance tariff calculator.",
+    fullDescription:
+      "The Caravan-Vermieter-Bund (CVB) is a German B2B network for motorhome and caravan rental operators, run from Niederkrüchten by DS-Caravaning GmbH. WebMavien built two platforms for the association: cvb-office.de, the launch site for its digital rental back-office, with a full admin CMS and lead CRM behind it, and selbstfahrervermietversicherung.online, which lets rental operators calculate the CVB self-drive rental insurance tariffs live and request a quote. Both are custom Next.js and Node.js builds, written in German, hosted in Germany and built to strict DSGVO rules.",
+    challenge:
+      "CVB needed to sell two very different things to the same audience — a rental back-office product and a specialist insurance programme — and neither fitted a template. The insurance side required a tariff engine that returns exactly the right annual premium for three plans from vehicle type, purchase price and model year, with no rounding drift. The association side required a marketing site whose every section, price and FAQ could be changed by the founder himself, plus a place to work the incoming leads. On top of that, a German association site handling member enquiries has to be airtight on DSGVO and spam.",
+    solution:
+      "We built both platforms on Next.js and React with an Express API, and gave each its own admin centre so CVB can run the sites without a developer. For the insurance site we wrote a deterministic, fully config-driven tariff engine: every price step, rate, threshold and deductible is editable data rather than hard-coded logic, and all money maths runs in integer cents so results are exact. For CVB-Office we built a section-by-section CMS with image upload, content versioning and rollback, and a lead CRM with a status pipeline and German Excel exports. Security and DSGVO were designed in from the start, not bolted on.",
+    achievement:
+      "We shipped two production platforms for one association — a 13-section landing page with its own CMS and CRM, and a live insurance calculator whose tariffs the client can update themselves — both German-hosted, tracker-free and DSGVO-compliant.",
+    stats: [
+      { label: "Platforms Shipped", value: "2" },
+      { label: "Admin-Editable Sections", value: "13" },
+    ],
+    founder: {
+      name: "Detlef Scheer",
+      title: "Founder & Managing Director, Caravan-Vermieter-Bund",
+    },
+    images: {
+      main: "/casestudy/cvb 1.png",
+      gallery: [
+        "/casestudy/cvb 2.png",
+        "/casestudy/cvb 3.png",
+        "/casestudy/cvb 4.png",
+      ],
+    },
+    number: "07",
+    gradient: "from-gray-50 to-white",
+    technologies: [
+      "Next.js (App Router)",
+      "React 19",
+      "Tailwind CSS v4",
+      "Node.js & Express REST API",
+      "PostgreSQL & Prisma",
+      "Nodemailer",
+      "DSGVO / GDPR Engineering",
+    ],
+    features: [
+      "Live Insurance Tariff Calculator – Vehicle type, purchase price and model year return exact annual premiums for three CVB plans, with integer-cent maths and no rounding drift.",
+      "Config-Driven Tariff Engine – Every price step, rate, threshold, deductible and benefit list is editable data, so CVB can roll out a new tariff year without a code change.",
+      "Section-by-Section CMS – All 13 landing page sections, every headline and line of copy, edited from the admin centre with a side drawer per section.",
+      "Lead CRM & Pipeline – Enquiries land in a dashboard with new / in progress / done statuses, internal notes and one-click call and email actions.",
+      "German Excel Export – Semicolon-separated CSV with a UTF-8 byte order mark, so umlauts and columns open correctly in Microsoft Excel, and protection against formula injection.",
+      "Content Versioning & Rollback – The last 20 versions of each content block are kept, with one-click restore and an undo for the most recent change.",
+      "Hardened Admin Access – bcrypt password hashing, TOTP two-factor authentication, HttpOnly SameSite=Strict sessions, brute-force lockout and a CSRF header on every write.",
+      "Layered Spam Protection – Honeypot field, minimum submit time, per-visitor hourly rate limit and a duplicate-submission window on every public form.",
+      "Server-Side Price Confirmation – The legally binding price text in each signup is generated on the server from the live price, so it cannot be tampered with in the browser.",
+      "Validated Media Upload – Images checked by real file content, randomised filenames, scripted SVGs rejected and a sandboxed CSP on delivery.",
+      "DSGVO by Design – Self-hosted fonts, no trackers, no visitor cookies, IP addresses only as short-lived salted hashes, German hosting and a closed CORS policy.",
+    ],
+    mission:
+      "CVB's mission is to give motorhome and caravan rental operators — from a single vehicle to a full fleet — the tools, contracts and insurance terms that are normally only available to large rental companies.",
+    impact:
+      "CVB can now present and sell both its rental back-office and its insurance programme from two purpose-built German platforms, and change prices, tariffs, copy and FAQs itself without waiting on a developer. Prospective members get a straight answer on what insurance costs before they ever speak to anyone, and every enquiry from either site lands in a structured pipeline instead of an inbox.",
+    date: "2026",
+    role: "Full-Stack Developer, CMS & CRM Architecture, Calculator Engine",
+    service: "Custom Web Platform Development, Admin CMS & CRM, DSGVO Engineering",
+    industry: "B2B Associations, Insurance Tech & Rental Software",
+  },
 ];

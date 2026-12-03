@@ -30,6 +30,7 @@ const urls = [
   `${SITE_URL}/casestudies/pure-clay`,
   `${SITE_URL}/casestudies/zola`,
   `${SITE_URL}/casestudies/united-mercy`,
+  `${SITE_URL}/casestudies/cvb`,
   `${SITE_URL}/blog`,
   `${SITE_URL}/contact`,
   ...blogs.map((b) => `${SITE_URL}/blog/${b.slug}`),

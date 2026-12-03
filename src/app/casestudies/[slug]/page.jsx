@@ -599,7 +599,7 @@ export default function CaseStudyDetail() {
       )}
 
       {/* Founder Quote with enhanced hover */}
-      {study.founder && (
+      {study.founder && study.testimonial && (
         <section className="py-12 sm:py-16 bg-gray-50">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
             <motion.div
