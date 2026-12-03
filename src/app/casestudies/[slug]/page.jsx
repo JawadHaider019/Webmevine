@@ -297,7 +297,7 @@ export default function CaseStudyDetail() {
               </motion.div>
               
               <motion.h1 
-                className="font-['Marcellus'] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-gray-900 mb-4 sm:mb-6 leading-tight"
+                className="font-['Marcellus'] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl text-gray-900 mb-4 sm:mb-6 leading-tight break-words [overflow-wrap:anywhere]"
                 transition={{ type: "spring", stiffness: 300, damping: 10 }}
               >
                 {study.title}
@@ -766,7 +766,7 @@ export default function CaseStudyDetail() {
                           {relStudy.category}
                         </span>
 
-                        <h3 className="font-['Marcellus'] text-xl sm:text-2xl text-gray-900 mb-2 group-hover:text-red-600 transition-colors">
+                        <h3 className="font-['Marcellus'] text-xl sm:text-2xl text-gray-900 mb-2 group-hover:text-red-600 transition-colors break-words [overflow-wrap:anywhere]">
                           {relStudy.title}
                         </h3>
 
@@ -790,36 +790,41 @@ export default function CaseStudyDetail() {
       {/* Executive Bottom Conversion Banner */}
       <section className="py-16 px-4 bg-white">
         <div className="max-w-7xl mx-auto">
-          <div
-            style={{
-              background:
-                "linear-gradient(135deg, #000000 0%, #18181b 60%, #450a0a 100%)",
-            }}
-            className="rounded-3xl p-8 sm:p-12 lg:p-14 text-white shadow-2xl border border-red-500/20 flex flex-col lg:flex-row lg:items-center justify-between gap-8"
-          >
+          <div className="rounded-2xl md:rounded-3xl bg-gradient-to-r from-black via-red-600 to-black p-8 sm:p-12 lg:p-14 text-white shadow-2xl flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-widest mb-3">
-                <FiStar className="w-3.5 h-3.5" /> Proven {study.category} Expertise
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white/95 text-xs font-['Manrope'] font-semibold uppercase tracking-widest mb-3">
+                <FiStar className="w-3.5 h-3.5 text-amber-300" /> Proven {study.category} Expertise
               </span>
-              <h2 className="font-['Marcellus'] text-2xl sm:text-4xl font-bold text-white leading-tight mb-3">
+              <h2 className="font-['Marcellus'] text-2xl sm:text-4xl font-bold text-white leading-tight mb-3 break-words [overflow-wrap:anywhere]">
                 Want a Platform Like {study.title} Built in 21 Days?
               </h2>
-              <p className="font-['Manrope'] text-zinc-300 text-sm sm:text-base leading-relaxed">
+              <p className="font-['Manrope'] text-gray-200 text-sm sm:text-base leading-relaxed">
                 We engineered {study.title} using {(study.technologies || []).slice(0, 3).join(", ")} with structured 21-day milestones and full post-launch support. Book a free strategy call to get your tailored roadmap.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <Link
-                href={`/contact?project=${encodeURIComponent(study.slug)}`}
-                className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-['Manrope'] font-bold text-sm transition-all shadow-lg shadow-red-600/25"
-              >
-                Book Free Strategy Call <FiArrowRight className="w-4 h-4" />
+            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+              <Link href={`/contact?project=${encodeURIComponent(study.slug)}`}>
+                <GlowingButton
+                  variant="secondary"
+                  glowColor="255, 150, 150"
+                  spreadSize="small"
+                  speed="slow"
+                  waveCount={3}
+                >
+                  <span>Book Free Strategy Call</span>
+                  <FiArrowRight className="w-4 h-4" />
+                </GlowingButton>
               </Link>
-              <Link
-                href="/blog/how-to-choose-web-development-agency"
-                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-['Manrope'] font-semibold text-sm transition-all"
-              >
-                2026 Agency Guide
+              <Link href="/blog/how-to-choose-web-development-agency">
+                <GlowingButton
+                  variant="primary"
+                  glowColor="255, 255, 255"
+                  spreadSize="small"
+                  speed="medium"
+                  waveCount={2}
+                >
+                  <span>2026 Agency Guide</span>
+                </GlowingButton>
               </Link>
             </div>
           </div>

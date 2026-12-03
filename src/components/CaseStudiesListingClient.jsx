@@ -16,6 +16,7 @@ import {
   FiZap,
 } from "react-icons/fi";
 import { caseStudies } from "@/data/caseStudies";
+import GlowingButton from "@/components/GlowingButton";
 import HeroSection from "@/components/HeroSection";
 
 const FILTER_TABS = [
@@ -283,7 +284,7 @@ export default function CaseStudiesListingClient() {
 
                     {/* Content Side */}
                     <div className="lg:w-1/2 p-6 sm:p-8 md:p-10 xl:p-12 flex flex-col justify-center">
-                      <h2 className="font-['Marcellus'] text-2xl sm:text-3xl md:text-4xl xl:text-5xl text-gray-900 mb-3 sm:mb-4 group-hover:text-red-600 transition-colors">
+                      <h2 className="font-['Marcellus'] text-2xl sm:text-3xl md:text-4xl xl:text-5xl text-gray-900 mb-3 sm:mb-4 group-hover:text-red-600 transition-colors break-words [overflow-wrap:anywhere]">
                         {study.title}
                       </h2>
 
@@ -386,37 +387,42 @@ export default function CaseStudiesListingClient() {
       </section>
 
       {/* Bottom Executive Conversion Banner */}
-      <section className="pb-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div
-            style={{
-              background:
-                "linear-gradient(135deg, #000000 0%, #18181b 60%, #450a0a 100%)",
-            }}
-            className="rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-2xl border border-red-500/20 relative overflow-hidden"
-          >
-            <div className="max-w-3xl relative z-10">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-600/20 border border-red-500/30 text-red-400 text-xs font-bold uppercase tracking-widest mb-4">
-                <FiStar className="w-3.5 h-3.5" /> 21-Day Launch Framework
+      <section className="py-12 md:py-16 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="relative rounded-2xl md:rounded-3xl bg-gradient-to-r from-black via-red-600 to-black p-8 sm:p-12 lg:p-14 text-white shadow-2xl overflow-hidden">
+            <div className="relative z-10 text-center max-w-3xl mx-auto">
+              <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white/95 text-xs font-['Manrope'] font-semibold uppercase tracking-widest mb-4">
+                <FiStar className="w-3.5 h-3.5 text-amber-300" /> 21-Day Launch Framework
               </span>
-              <h2 className="font-['Marcellus'] text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight mb-4">
+              <h2 className="font-['Marcellus'] text-3xl sm:text-4xl lg:text-5xl text-white leading-tight mb-4">
                 Ready to Be Our Next Launch Story?
               </h2>
-              <p className="font-['Manrope'] text-zinc-300 text-base sm:text-lg leading-relaxed mb-8">
+              <p className="font-['Manrope'] text-gray-200 text-base sm:text-lg leading-relaxed mb-8">
                 Whether you need a custom React &amp; Next.js platform, an AI-powered SaaS MVP, or a two-sided Bubble.io marketplace, we scope, engineer, and launch in 3 to 4 focused weeks—backed by our full satisfaction guarantee.
               </p>
-              <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-['Manrope'] font-bold text-sm sm:text-base transition-all shadow-lg shadow-red-600/25"
-                >
-                  Book Your Free Strategy Call <FiArrowRight className="w-4 h-4" />
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <Link href="/contact">
+                  <GlowingButton
+                    variant="secondary"
+                    glowColor="255, 150, 150"
+                    spreadSize="small"
+                    speed="slow"
+                    waveCount={3}
+                  >
+                    <span>Book Your Free Strategy Call</span>
+                    <FiArrowRight className="w-4 h-4" />
+                  </GlowingButton>
                 </Link>
-                <Link
-                  href="/blog/how-to-choose-web-development-agency"
-                  className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-['Manrope'] font-semibold text-sm sm:text-base transition-all"
-                >
-                  Read Our 2026 Agency Guide
+                <Link href="/blog/how-to-choose-web-development-agency">
+                  <GlowingButton
+                    variant="primary"
+                    glowColor="255, 255, 255"
+                    spreadSize="small"
+                    speed="medium"
+                    waveCount={2}
+                  >
+                    <span>Read Our 2026 Agency Guide</span>
+                  </GlowingButton>
                 </Link>
               </div>
             </div>
