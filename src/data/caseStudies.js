@@ -436,46 +436,46 @@ export const caseStudies = [
   },
   {
     id: 7,
-    slug: "cvb",
-    category: "B2B SaaS & Insurance Tech",
+    slug: "cvb-office",
+    category: "B2B SaaS & Rental Software",
     stackGroup: "React & Full-Stack",
-    title: "CVB",
+    title: "CVB-Office",
     seoTitle:
-      "CVB: Two Next.js Platforms for a German B2B Network | WebMavien",
+      "CVB-Office: Next.js Landing Page with CMS & CRM | WebMavien",
     metaDescription:
-      "How WebMavien built two Next.js platforms for the Caravan-Vermieter-Bund: CVB-Office, a rental back-office landing page with a CMS and CRM, and a live insurance tariff calculator.",
+      "How WebMavien built cvb-office.de for the Caravan-Vermieter-Bund: a 13-section Next.js landing page with its own admin CMS, lead CRM and DSGVO-compliant German hosting.",
     keywords: [
-      "Next.js B2B platform development",
-      "insurance calculator web development",
+      "Next.js landing page with CMS",
       "custom CMS and CRM development",
+      "lead management system development",
       "GDPR compliant website development Germany",
       "WebMavien case study",
     ],
-    timeline: "Two Platforms, Phased Delivery",
+    timeline: "Full Build, Ongoing",
     shortDescription:
-      "Two custom Next.js platforms for the Caravan-Vermieter-Bund: a rental back-office landing page with its own CMS and CRM, and a live insurance tariff calculator.",
+      "A German B2B landing page for a rental back-office product, with its own section-by-section CMS and a lead CRM behind it.",
     fullDescription:
-      "The Caravan-Vermieter-Bund (CVB) is a German B2B network for motorhome and caravan rental operators, run from Niederkrüchten by DS-Caravaning GmbH. WebMavien built two platforms for the association: cvb-office.de, the launch site for its digital rental back-office, with a full admin CMS and lead CRM behind it, and selbstfahrervermietversicherung.online, which lets rental operators calculate the CVB self-drive rental insurance tariffs live and request a quote. Both are custom Next.js and Node.js builds, written in German, hosted in Germany and built to strict DSGVO rules.",
+      "CVB-Office is the digital rental back-office of the Caravan-Vermieter-Bund (CVB), the German B2B network for motorhome and caravan rental operators. WebMavien built cvb-office.de, the platform that sells and signs up members for it: a 13-section Next.js landing page backed by a full admin centre where the association edits every section, manages prices and works incoming leads, without touching code or waiting on a developer.",
     challenge:
-      "CVB needed to sell two very different things to the same audience — a rental back-office product and a specialist insurance programme — and neither fitted a template. The insurance side required a tariff engine that returns exactly the right annual premium for three plans from vehicle type, purchase price and model year, with no rounding drift. The association side required a marketing site whose every section, price and FAQ could be changed by the founder himself, plus a place to work the incoming leads. On top of that, a German association site handling member enquiries has to be airtight on DSGVO and spam.",
+      "The association needed a serious B2B site that it could run entirely itself. Every headline, feature block, FAQ and price had to be editable by the founder, and every enquiry had to land somewhere he could actually work it, rather than in an inbox. Because it is a German association collecting member enquiries, the site also had to be airtight on DSGVO and resistant to form spam — and the price shown in a signup is a commitment, so it could not be something a visitor could tamper with.",
     solution:
-      "We built both platforms on Next.js and React with an Express API, and gave each its own admin centre so CVB can run the sites without a developer. For the insurance site we wrote a deterministic, fully config-driven tariff engine: every price step, rate, threshold and deductible is editable data rather than hard-coded logic, and all money maths runs in integer cents so results are exact. For CVB-Office we built a section-by-section CMS with image upload, content versioning and rollback, and a lead CRM with a status pipeline and German Excel exports. Security and DSGVO were designed in from the start, not bolted on.",
+      "We built the site on Next.js, React and Tailwind with an Express and PostgreSQL backend, and gave it a purpose-built admin centre: a drawer per landing page section, image upload with alt-text, central price control that syncs to every calculator and form, and content versioning with rollback. Enquiries flow into a CRM with a status pipeline, internal notes and a German Excel export. Security and DSGVO were part of the build, not an afterthought — the binding price text in each signup is generated server-side from the live price, so it cannot be faked in the browser.",
     achievement:
-      "We shipped two production platforms for one association — a 13-section landing page with its own CMS and CRM, and a live insurance calculator whose tariffs the client can update themselves — both German-hosted, tracker-free and DSGVO-compliant.",
+      "We delivered a 13-section B2B landing page the client fully controls — CMS, price steering, lead CRM and exports — on a hardened, tracker-free, German-hosted stack.",
     stats: [
-      { label: "Platforms Shipped", value: "2" },
       { label: "Admin-Editable Sections", value: "13" },
+      { label: "Content Versions Kept", value: "20" },
     ],
     founder: {
       name: "Detlef Scheer",
       title: "Founder & Managing Director, Caravan-Vermieter-Bund",
     },
     images: {
-      main: "/casestudy/cvb 1.png",
+      main: "/casestudy/cvb-office 1.png",
       gallery: [
-        "/casestudy/cvb 2.png",
-        "/casestudy/cvb 3.png",
-        "/casestudy/cvb 4.png",
+        "/casestudy/cvb-office 2.png",
+        "/casestudy/cvb-office 3.png",
+        "/casestudy/cvb-office 4.png",
       ],
     },
     number: "07",
@@ -490,25 +490,100 @@ export const caseStudies = [
       "DSGVO / GDPR Engineering",
     ],
     features: [
-      "Live Insurance Tariff Calculator – Vehicle type, purchase price and model year return exact annual premiums for three CVB plans, with integer-cent maths and no rounding drift.",
-      "Config-Driven Tariff Engine – Every price step, rate, threshold, deductible and benefit list is editable data, so CVB can roll out a new tariff year without a code change.",
-      "Section-by-Section CMS – All 13 landing page sections, every headline and line of copy, edited from the admin centre with a side drawer per section.",
+      "Section-by-Section CMS – All 13 landing page sections, every headline and line of copy, edited from a side drawer per section.",
       "Lead CRM & Pipeline – Enquiries land in a dashboard with new / in progress / done statuses, internal notes and one-click call and email actions.",
-      "German Excel Export – Semicolon-separated CSV with a UTF-8 byte order mark, so umlauts and columns open correctly in Microsoft Excel, and protection against formula injection.",
+      "Central Price Steering – Monthly and yearly rates maintained in one place and synced automatically to every calculator and signup form.",
       "Content Versioning & Rollback – The last 20 versions of each content block are kept, with one-click restore and an undo for the most recent change.",
-      "Hardened Admin Access – bcrypt password hashing, TOTP two-factor authentication, HttpOnly SameSite=Strict sessions, brute-force lockout and a CSRF header on every write.",
-      "Layered Spam Protection – Honeypot field, minimum submit time, per-visitor hourly rate limit and a duplicate-submission window on every public form.",
+      "German Excel Export – Semicolon-separated CSV with a UTF-8 byte order mark, so umlauts and columns open correctly in Excel, with protection against formula injection.",
       "Server-Side Price Confirmation – The legally binding price text in each signup is generated on the server from the live price, so it cannot be tampered with in the browser.",
+      "Hardened Admin Access – bcrypt hashing, TOTP two-factor authentication, HttpOnly SameSite=Strict sessions, brute-force lockout and a CSRF header on every write.",
+      "Layered Spam Protection – Honeypot field, minimum submit time, per-visitor hourly rate limit and a duplicate-submission window on the signup form.",
       "Validated Media Upload – Images checked by real file content, randomised filenames, scripted SVGs rejected and a sandboxed CSP on delivery.",
-      "DSGVO by Design – Self-hosted fonts, no trackers, no visitor cookies, IP addresses only as short-lived salted hashes, German hosting and a closed CORS policy.",
+      "DSGVO by Design – Self-hosted fonts, no trackers, no visitor cookies, IP addresses only as short-lived salted hashes and German hosting.",
     ],
     mission:
-      "CVB's mission is to give motorhome and caravan rental operators — from a single vehicle to a full fleet — the tools, contracts and insurance terms that are normally only available to large rental companies.",
+      "CVB-Office exists to give motorhome and caravan rental operators one place for enquiry, booking, contract and handover — the kind of back-office normally only large rental companies can afford.",
     impact:
-      "CVB can now present and sell both its rental back-office and its insurance programme from two purpose-built German platforms, and change prices, tariffs, copy and FAQs itself without waiting on a developer. Prospective members get a straight answer on what insurance costs before they ever speak to anyone, and every enquiry from either site lands in a structured pipeline instead of an inbox.",
+      "CVB can present and sell its rental back-office from a site it controls end to end, changing copy, features, FAQs and prices itself. Every enquiry arrives in a structured pipeline with the contact details already separated out, so the association follows up from a CRM rather than an inbox, and the whole thing runs tracker-free on German servers.",
     date: "2026",
-    role: "Full-Stack Developer, CMS & CRM Architecture, Calculator Engine",
-    service: "Custom Web Platform Development, Admin CMS & CRM, DSGVO Engineering",
-    industry: "B2B Associations, Insurance Tech & Rental Software",
+    role: "Full-Stack Developer, CMS & CRM Architecture",
+    service: "Custom Web Platform Development, Admin CMS & Lead CRM, DSGVO Engineering",
+    industry: "B2B Associations & Rental Software",
+  },
+  {
+    id: 8,
+    slug: "cvb-insurance",
+    category: "Insurance Tech & B2B SaaS",
+    stackGroup: "React & Full-Stack",
+    title: "CVB Versicherung",
+    seoTitle:
+      "CVB Insurance: Live Tariff Calculator in Next.js | WebMavien",
+    metaDescription:
+      "How WebMavien built selbstfahrervermietversicherung.online: a live insurance tariff calculator in Next.js with a config-driven pricing engine the client updates themselves.",
+    keywords: [
+      "insurance calculator web development",
+      "Next.js quote calculator development",
+      "insurance tariff engine development",
+      "custom pricing calculator website",
+      "WebMavien case study",
+    ],
+    timeline: "Full Build, Ongoing",
+    shortDescription:
+      "A live insurance tariff calculator for German motorhome and caravan rental operators, with a pricing engine the client controls.",
+    fullDescription:
+      "SelbstfahrerVermietversicherung.online is the insurance platform of the Caravan-Vermieter-Bund (CVB). Rental operators enter vehicle type, purchase price and model year and immediately see what each of the three CVB framework tariffs would cost for that vehicle, compare them side by side, and request a quote. WebMavien built the site and the deterministic pricing engine behind it, so CVB can publish a new tariff year without a developer.",
+    challenge:
+      "Insurance pricing is the opposite of a rough estimate: the number on screen has to be exactly right, every time, or the quote is worthless. Three tariffs, two vehicle types, price steps, age limits, deductibles and benefit lists all had to produce the correct annual premium with no floating-point drift. The tariffs also change — and when the next tariff year lands, the association cannot be waiting on a code release to publish it. On top of that, rental operators arriving from a search needed to understand three insurance products without any prior knowledge.",
+    solution:
+      "We wrote a pure, deterministic calculation engine in which nothing is hard-coded: every price step, rate, threshold, age limit, deductible and benefit line is configuration the client edits from the admin panel. All money maths runs in integer cents and purchase prices round up in clean steps, so results are exact and reproducible, and the engine ships with its own verification script. Around it we built a Next.js site that explains the three tariffs in plain German, puts them in a direct comparison matrix, and turns every result into a quote request.",
+    achievement:
+      "We shipped a live tariff calculator that returns exact annual premiums for three insurance products, backed by an engine whose entire pricing table the client can update themselves between tariff years.",
+    stats: [
+      { label: "Tariffs Calculated Live", value: "3" },
+      { label: "Hard-Coded Prices", value: "0" },
+    ],
+    founder: {
+      name: "Caravan-Vermieter-Bund",
+      title: "B2B Network for Motorhome & Caravan Rental Operators",
+    },
+    images: {
+      main: "/casestudy/cvb-insurance 1.png",
+      gallery: [
+        "/casestudy/cvb-insurance 2.png",
+        "/casestudy/cvb-insurance 3.png",
+        "/casestudy/cvb-insurance 4.png",
+      ],
+    },
+    number: "08",
+    gradient: "from-gray-50 to-white",
+    technologies: [
+      "Next.js (App Router)",
+      "React 19",
+      "Tailwind CSS v4",
+      "Node.js & Express REST API",
+      "PostgreSQL",
+      "Nodemailer",
+      "Deterministic Pricing Engine",
+    ],
+    features: [
+      "Live Tariff Calculator – Vehicle type, purchase price and model year return the annual premium for all three CVB tariffs instantly, side by side.",
+      "Config-Driven Pricing Engine – Every price step, rate, threshold, age limit, deductible and benefit line is editable data, not code, so a new tariff year ships without a release.",
+      "Exact Money Maths – All amounts are calculated in integer cents with controlled rounding steps, so no floating-point drift ever reaches a quote.",
+      "Verification Suite – The engine ships with its own test and verification scripts that re-check the tariff results against the configuration.",
+      "Tariff Comparison Matrix – Liability, deductibles, breakdown cover, misappropriation cover, seasonal plates and payment options compared in one table.",
+      "Admin Panel Without Deploys – Tariff configuration, page sections and FAQs are all edited from the admin area by the client.",
+      "Quote & Contact Pipeline – Calculator results convert straight into quote requests, with enquiries stored, filterable and exportable as CSV.",
+      "Automated Email Alerts – Every request triggers a notification so no enquiry sits unseen.",
+      "German-Language UX – Written for German rental operators, explaining three insurance products in plain language rather than policy jargon.",
+      "Validated, Rate-Limited Forms – Strict server-side validation, upload checks and rate limiting on every public endpoint.",
+    ],
+    mission:
+      "The platform exists to give rental operators — from their first vehicle to a full fleet — a straight answer on what proper self-drive rental insurance costs, before they ever have to call anyone.",
+    impact:
+      "Rental operators can now price their own insurance in seconds and arrive at a conversation already knowing which tariff fits, which turns a slow advisory process into a self-service one. CVB controls the entire pricing table from the admin panel, so each new tariff year goes live the day it is agreed rather than the day a developer is free.",
+    date: "2026",
+    role: "Full-Stack Developer, Pricing Engine Architecture",
+    service: "Custom Calculator Development, Web Platform Development, Admin Tooling",
+    industry: "Insurance Tech & B2B Associations",
   },
 ];

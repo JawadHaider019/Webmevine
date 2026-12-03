@@ -115,7 +115,7 @@ export const services = [
       { title: "Data Migration", desc: "Clean import of contacts, deals and history from spreadsheets, HubSpot or Salesforce." },
     ],
     stack: ["React", "Next.js", "Node.js", "Bubble.io", "PostgreSQL", "Google Workspace / Microsoft 365", "WhatsApp Business", "Stripe", "Xero / QuickBooks"],
-    caseStudies: ["zola", "united-mercy", "cvb"],
+    caseStudies: ["zola", "united-mercy", "cvb-office"],
     guides: [
       "custom-crm-development-vs-hubspot-salesforce-cost",
       "when-to-build-custom-crm-workflows-automation",
@@ -282,7 +282,7 @@ export const services = [
       { title: "Rebuilds & Migrations", desc: "Move from WordPress, page builders or Bubble.io to Next.js without losing rankings." },
     ],
     stack: ["React", "Next.js", "TypeScript", "Node.js", "Tailwind CSS", "PostgreSQL", "MongoDB", "Vercel"],
-    caseStudies: ["pure-clay", "cvb"],
+    caseStudies: ["pure-clay", "cvb-insurance"],
     guides: [
       "vibe-coded-app-to-production",
       "react-vs-bubble-io-for-saas-mvp-2026",

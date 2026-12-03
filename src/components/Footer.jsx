@@ -561,7 +561,8 @@ export default function Footer() {
                     { name: 'FivUp AI (OpenAI SaaS MVP)', href: '/casestudies/fivup-ai' },
                     { name: 'Pure Clay (React E-Commerce)', href: '/casestudies/pure-clay' },
                     { name: 'Zola (Business CRM SaaS)', href: '/casestudies/zola' },
-                    { name: 'CVB (Next.js B2B Platforms)', href: '/casestudies/cvb' },
+                    { name: 'CVB-Office (Next.js CMS & CRM)', href: '/casestudies/cvb-office' },
+                    { name: 'CVB Versicherung (Tariff Calculator)', href: '/casestudies/cvb-insurance' },
                     { name: 'United Mercy (Crowdfunding)', href: '/casestudies/united-mercy' },
                   ].map((item) => (
                     <Link
