@@ -18,8 +18,8 @@ const HERO_SERVICE_CARDS = [
   {
     title: "Bubble.io & No-Code",
     desc: "Marketplaces & SaaS Launched in 21 Days",
-    proofLabel: "Campuna Case Study",
-    href: "/casestudies/campuna",
+    proofLabel: "Zola Case Study",
+    href: "/casestudies/zola",
     icon: <Zap className="w-6 h-6 sm:w-7 sm:h-7 text-red-500" />,
   },
   {
@@ -187,7 +187,7 @@ export default function Hero() {
                 },
                 {
                   src: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=160&h=160&fit=crop&crop=faces&q=80",
-                  alt: "Marketplace Founder — Campuna (200+ Listings)",
+                  alt: "Marketplace Founder — Campuna (German Camping Marketplace)",
                 },
               ].map((client, i) => (
                 <div

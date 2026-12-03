@@ -556,7 +556,7 @@ export default function Footer() {
                 </h4>
                 <div className="flex flex-wrap gap-x-4 gap-y-2">
                   {[
-                    { name: 'Campuna (Bubble.io Marketplace)', href: '/casestudies/campuna' },
+                    { name: 'Campuna (German Camping Marketplace)', href: '/casestudies/campuna' },
                     { name: 'Fintalio (AI Hiring SaaS)', href: '/casestudies/fintalio' },
                     { name: 'FivUp AI (OpenAI SaaS MVP)', href: '/casestudies/fivup-ai' },
                     { name: 'Pure Clay (React E-Commerce)', href: '/casestudies/pure-clay' },
