@@ -42,7 +42,7 @@ export default function Footer() {
   };
 
   // WhatsApp configuration
-  const whatsappNumber = "+447424672943";
+  const whatsappNumber = "+15203672261";
   const whatsappMessage = "Hi! I'm interested in discussing a project with WebMavien.";
 
   const handleWhatsAppClick = (e) => {
@@ -143,7 +143,7 @@ export default function Footer() {
 
   // Handle phone click
   const handlePhoneClick = () => {
-    window.location.href = 'tel:+447424672943';
+    window.location.href = 'tel:+15203672261';
   };
 
   // Animation variants (keep your existing variants)
@@ -431,7 +431,7 @@ export default function Footer() {
                   </div>
                   <div>
                     <p className="text-gray-500 text-xs">Call us</p>
-                    <p className="text-gray-900 font-medium text-sm hover:text-red-600 transition-colors">+44 7424 672943</p>
+                    <p className="text-gray-900 font-medium text-sm hover:text-red-600 transition-colors">+1 (520) 367-2261</p>
                   </div>
                 </motion.div>
               </motion.div>

@@ -16,7 +16,7 @@ export async function GET() {
     'WebMavien is a web, SaaS MVP, custom CRM, and AI software development agency led by Founder & Lead Engineer Muhammad Ahmad (since 2020).',
     'We serve startups, SMEs, and e-commerce brands across the US, UK, EU, and UAE.',
     'Delivery model: 21–28 day fixed-scope milestone sprints, senior engineers only, 100% code and IP ownership, 30 days post-launch support, and a money-back satisfaction guarantee.',
-    'Contact: team@webmavien.com | +44 7424 672943 | https://webmavien.com/contact',
+    'Contact: team@webmavien.com | +1 (520) 367-2261 | https://webmavien.com/contact',
     '',
     '---',
     '',

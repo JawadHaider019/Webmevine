@@ -34,7 +34,7 @@ export async function GET() {
     `- [Process](${SITE_URL}/process): Structured 4-week engineering framework (Strategy -> UX -> Build -> Launch) with 100% code ownership.`,
     `- [Case Studies](${SITE_URL}/casestudies): Verified production launches with measurable ROI and founder testimonials.`,
     `- [Engineering Blog](${SITE_URL}/blog): Technical architecture guides, stack comparisons, and founder playbooks.`,
-    `- [Contact / Book Free Strategy Call](${SITE_URL}/contact): Schedule a 30-minute architecture & roadmap call (team@webmavien.com | +44 7424 672943).`,
+    `- [Contact / Book Free Strategy Call](${SITE_URL}/contact): Schedule a 30-minute architecture & roadmap call (team@webmavien.com | +1 (520) 367-2261).`,
     `- [Full Plain-Text Context (llms-full.txt)](${SITE_URL}/llms-full.txt): Complete plain-text overview of services, case studies, and founder bio.`,
     '',
     '## Services',

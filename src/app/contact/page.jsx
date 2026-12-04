@@ -96,7 +96,7 @@ export default function ContactPage() {
     e.preventDefault();
     trackEvent("contact_form_submit", { method: "whatsapp", category: briefType });
     trackEvent("whatsapp_click", { location: "contact_brief" });
-    const url = `https://wa.me/447424672943?text=${encodeURIComponent(
+    const url = `https://wa.me/15203672261?text=${encodeURIComponent(
       buildBriefMessage()
     )}`;
     window.open(url, "_blank", "noopener,noreferrer");
@@ -399,7 +399,7 @@ export default function ContactPage() {
               <span>Free consultation • 30-minute call • No obligation</span>
             </p>
             <a
-              href="https://wa.me/447424672943"
+              href="https://wa.me/15203672261"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-3 bg-white border border-gray-200 shadow-sm hover:shadow-md hover:border-green-400 transition-all duration-300 rounded-2xl px-5 py-3 group"
@@ -445,8 +445,8 @@ export default function ContactPage() {
             <ContactCard
               icon={<FaWhatsapp className="w-5 h-5 text-red-600" />}
               title="WhatsApp"
-              text="+44 7424 672943"
-              link="https://wa.me/447424672943"
+              text="+1 (520) 367-2261"
+              link="https://wa.me/15203672261"
               delay={0.2}
             />
 
@@ -500,7 +500,7 @@ const CONTACT_FAQ = [
   {
     id: 6,
     question: "Can I contact you on WhatsApp or by email instead?",
-    answer: "Yes. You can message us on WhatsApp at +44 7424 672943 or email team@webmavien.com during business hours, Monday to Friday.",
+    answer: "Yes. You can message us on WhatsApp at +1 (520) 367-2261 or email team@webmavien.com during business hours, Monday to Friday.",
   },
 ];
 

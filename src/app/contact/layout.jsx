@@ -36,7 +36,7 @@ export default function ContactLayout({ children }) {
       name: 'WebMavien',
       url: SITE_URL,
       email: 'team@webmavien.com',
-      telephone: '+44 7424 672943',
+      telephone: '+1 (520) 367-2261',
     },
   };
 

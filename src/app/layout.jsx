@@ -126,7 +126,7 @@ export default function RootLayout({ children }) {
                   "image": "https://webmavien.com/logo.png",
                   "founder": { "@id": "https://webmavien.com/about#muhammad-ahmad" },
                   "email": "team@webmavien.com",
-                  "telephone": "+44 7424 672943",
+                  "telephone": "+1 (520) 367-2261",
                   "sameAs": [
                     "https://www.linkedin.com/company/web-mavien",
                     "https://www.instagram.com/webmavien"
@@ -148,7 +148,7 @@ export default function RootLayout({ children }) {
                   ],
                   "contactPoint": {
                     "@type": "ContactPoint",
-                    "telephone": "+44 7424 672943",
+                    "telephone": "+1 (520) 367-2261",
                     "contactType": "sales",
                     "email": "team@webmavien.com",
                     "availableLanguage": ["English"]

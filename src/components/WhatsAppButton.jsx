@@ -8,7 +8,7 @@ import { trackEvent } from "@/utils/analytics";
 export default function WhatsAppButton() {
   const [isHovered, setIsHovered] = useState(false);
 
-  const phoneNumber = "447424672943";
+  const phoneNumber = "15203672261";
   const defaultMessage = "Hi! I'm interested in discussing a project with WebMavien.";
   const encodedMessage = encodeURIComponent(defaultMessage);
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
