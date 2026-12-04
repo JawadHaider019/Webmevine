@@ -116,6 +116,7 @@ export default function RootLayout({ children }) {
                   "@type": "Organization",
                   "@id": "https://webmavien.com/#organization",
                   "name": "WebMavien",
+                  "legalName": "WebMavien LLC",
                   "url": "https://webmavien.com",
                   "logo": {
                     "@type": "ImageObject",

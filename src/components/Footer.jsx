@@ -623,7 +623,7 @@ export default function Footer() {
                 whileHover={{ scale: 1.02 }}
                 className="font-['Manrope'] text-xs text-gray-400 order-2 md:order-1"
               >
-                © {currentYear} WebMavien. All rights reserved.
+                © {currentYear} WebMavien LLC. All rights reserved.
               </motion.p>
 
 

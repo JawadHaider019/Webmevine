@@ -34,6 +34,7 @@ export default function ContactLayout({ children }) {
     mainEntity: {
       '@type': 'Organization',
       name: 'WebMavien',
+      legalName: 'WebMavien LLC',
       url: SITE_URL,
       email: 'team@webmavien.com',
       telephone: '+1 (520) 367-2261',

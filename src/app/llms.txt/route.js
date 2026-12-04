@@ -24,7 +24,7 @@ export async function GET() {
   const lines = [
     '# WebMavien — Rapid Launch Web, AI & SaaS Engineering Agency',
     '',
-    '> WebMavien builds custom React / Next.js web applications, AI-powered SaaS MVPs, custom CRMs, custom e-commerce stores, and Bubble.io marketplaces in 21–28 days—backed by a 100% money-back satisfaction guarantee and 100% code ownership.',
+    '> WebMavien (WebMavien LLC) builds custom React / Next.js web applications, AI-powered SaaS MVPs, custom CRMs, custom e-commerce stores, and Bubble.io marketplaces in 21–28 days—backed by a 100% money-back satisfaction guarantee and 100% code ownership.',
     '',
     '## Core Pages',
     `- [Home](${SITE_URL}/): 21-day website & SaaS MVP delivery with money-back guarantee.`,
