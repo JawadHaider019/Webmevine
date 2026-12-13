@@ -7,11 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "indexnow": "node scripts/ping-indexnow.mjs"
+    "indexnow": "node scripts/ping-indexnow.mjs",
+    "migrate:blogs": "node scripts/migrate-blogs-to-mongo.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.34.2",
     "lucide-react": "^0.575.0",
+    "mongodb": "^7.10.0",
     "next": "16.1.6",
     "next-sitemap": "^4.2.3",
     "react": "19.2.3",

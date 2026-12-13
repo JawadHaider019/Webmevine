@@ -25,7 +25,7 @@ function slugifyCategory(cat = '') {
 }
 
 export default async function sitemap() {
-  const blogs = getAllBlogs();
+  const blogs = await getAllBlogs();
   const latestBlogDate = blogs[0]?.updatedAt || blogs[0]?.createdAt || getFileLastMod('src/data/blogs.json');
 
   const staticRoutes = [

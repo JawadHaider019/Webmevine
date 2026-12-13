@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { ArrowRight, Clock } from 'lucide-react';
 import { getAllBlogs } from '@/lib/blogs';
 
-export default function LatestGuides() {
-  const posts = getAllBlogs().slice(0, 3);
+export default async function LatestGuides() {
+  const posts = (await getAllBlogs()).slice(0, 3);
   if (!posts.length) return null;
 
   return (

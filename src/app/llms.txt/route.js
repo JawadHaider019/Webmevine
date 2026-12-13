@@ -18,7 +18,7 @@ function slugifyCategory(cat = '') {
 }
 
 export async function GET() {
-  const blogPosts = getAllBlogs();
+  const blogPosts = await getAllBlogs();
   const categories = [...new Set(blogPosts.map((p) => p.category).filter(Boolean))];
 
   const lines = [

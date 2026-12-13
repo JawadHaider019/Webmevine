@@ -205,9 +205,45 @@ export function normalizeHtmlToMarkdownIfNeeded(raw = '') {
   return md;
 }
 
+/**
+ * Makes a URL safe to put in an href. This file's output is injected with
+ * dangerouslySetInnerHTML, so a scheme that executes code (javascript:,
+ * data:, vbscript:, file:) must never reach the DOM; those return an empty
+ * string, and callers fall back to a non-link. Control characters are
+ * stripped first, because "java\tscript:" is still a live scheme in browsers.
+ */
+export function safeHref(rawUrl = '') {
+  const url = String(rawUrl).trim();
+  if (!url) return '';
+  const stripped = url.replace(/[\u0000-\u0020]/g, '');
+  if (/^(?:javascript|data|vbscript|file):/i.test(stripped)) return '';
+  return url
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/**
+ * Neutralises the HTML that can execute, for prose only.
+ *
+ * Article HTML is injected with dangerouslySetInnerHTML, so a <script> pasted
+ * into a draft would run for every reader. Tags with no legitimate use in body
+ * copy are turned back into visible text, and inline event handlers are
+ * dropped. Harmless inline tags such as <b> and <br> still work.
+ *
+ * Fenced code blocks never reach this function — they are escaped separately —
+ * so a code example about <script> tags still renders exactly as written.
+ */
+function neutralizeUnsafeHtml(text = '') {
+  return text
+    .replace(/<(\/?)(script|iframe|object|embed|style|link|meta|base|form|svg|math)\b/gi, '&lt;$1$2')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+}
+
 export function formatInlineText(text) {
   if (!text) return '';
-  const repaired = repairCorruptedLinks(text);
+  const repaired = neutralizeUnsafeHtml(repairCorruptedLinks(text));
 
   return repaired
     // Bold + Italic
@@ -227,9 +263,14 @@ export function formatInlineText(text) {
       if (/^www\./i.test(url)) {
         url = `https://${url}`;
       }
+      // An unsafe scheme renders as plain bold text rather than a live link.
+      const safeUrl = safeHref(url);
+      if (!safeUrl) {
+        return `<strong class="font-semibold text-zinc-950">${label.trim()}</strong>`;
+      }
       const isInternal = url.startsWith('/') || url.startsWith('#') || url.includes('webmavien.com');
       const targetAttr = isInternal ? '' : ' target="_blank" rel="noopener noreferrer"';
-      return `<a href="${url}"${targetAttr} class="text-red-600 font-semibold underline decoration-red-600/35 underline-offset-4 hover:decoration-red-600 hover:text-red-700 transition-colors cursor-pointer">${label.trim()}</a>`;
+      return `<a href="${safeUrl}"${targetAttr} class="text-red-600 font-semibold underline decoration-red-600/35 underline-offset-4 hover:decoration-red-600 hover:text-red-700 transition-colors cursor-pointer">${label.trim()}</a>`;
     });
 }
 
@@ -743,7 +784,7 @@ function renderCustomBlock(type, rawLines) {
             <h3 style="margin: 0 0 8px 0; color: #ffffff;" class="font-['Marcellus'] text-xl sm:text-2xl font-bold">${formatInlineText(title)}</h3>
             <p style="margin: 0; color: #e4e4e7;" class="text-sm sm:text-[15px] leading-relaxed">${formatInlineText(desc)}</p>
           </div>
-          <a href="${btnUrl}" style="background: #dc2626; color: #ffffff; display: inline-flex; align-items: center; gap: 8px;" class="justify-center px-6 py-3.5 rounded-xl hover:bg-red-700 font-bold text-sm transition-all shrink-0 shadow-lg shadow-red-600/25">
+          <a href="${safeHref(btnUrl) || '/contact'}" style="background: #dc2626; color: #ffffff; display: inline-flex; align-items: center; gap: 8px;" class="justify-center px-6 py-3.5 rounded-xl hover:bg-red-700 font-bold text-sm transition-all shrink-0 shadow-lg shadow-red-600/25">
             <span>${formatInlineText(btnLabel)}</span>
             ${SVG_ICONS.arrowRight}
           </a>
@@ -808,7 +849,7 @@ function renderCustomBlock(type, rawLines) {
           return `
             <li style="display: flex; align-items: flex-start; gap: 10px;" class="text-sm text-zinc-600">
               <span style="color: #dc2626; display: inline-flex; align-items: center; margin-top: 2px; flex-shrink: 0;">${SVG_ICONS.arrowUpRight}</span>
-              <a href="${url}" target="_blank" rel="noopener noreferrer" class="text-zinc-800 font-medium hover:text-red-600 underline decoration-zinc-300 hover:decoration-red-600 underline-offset-4 transition-colors break-all">${formatInlineText(label)}</a>
+              <a href="${safeHref(url) || '#'}" target="_blank" rel="noopener noreferrer" class="text-zinc-800 font-medium hover:text-red-600 underline decoration-zinc-300 hover:decoration-red-600 underline-offset-4 transition-colors break-all">${formatInlineText(label)}</a>
             </li>`;
         }
         return `
@@ -896,7 +937,7 @@ function renderCustomBlock(type, rawLines) {
               <h4 style="margin: 0; padding: 0; color: #09090b;" class="font-['Marcellus'] text-lg sm:text-xl font-bold">${formatInlineText(title)}</h4>
             </div>
           </div>
-          <a href="${linkUrl}" style="background: linear-gradient(135deg, #dc2626 0%, #000000 100%); color: #ffffff; display: inline-flex; align-items: center; gap: 6px;" class="px-4 py-2 rounded-xl text-xs font-bold shadow-sm hover:opacity-95 transition-opacity">
+          <a href="${safeHref(linkUrl) || '/casestudies'}" style="background: linear-gradient(135deg, #dc2626 0%, #000000 100%); color: #ffffff; display: inline-flex; align-items: center; gap: 6px;" class="px-4 py-2 rounded-xl text-xs font-bold shadow-sm hover:opacity-95 transition-opacity">
             <span>${formatInlineText(linkLabel)}</span>
             ${SVG_ICONS.arrowRight}
           </a>
@@ -1302,35 +1343,35 @@ export function parseArticleMarkdown(md, options = {}) {
 export const BLOG_SNIPPETS = [
   {
     id: 'takeaways',
-    label: '⚡ Key Takeaways',
+    label: 'Key Takeaways',
     badge: 'Top Box',
     description: 'Executive summary box with checkmarks at the top of the article',
     snippet: `\n:::takeaways\n### Key Takeaways: Executive Summary\n- **Core Insight:** Summarize the primary engineering or business takeaway in one sentence.\n- **Cost & Timeline Impact:** Highlight key ROI, speed, or scalability metrics.\n- **Actionable Recommendation:** Give the reader a concrete next step they can apply immediately.\n:::\n`,
   },
   {
     id: 'table',
-    label: '📊 Comparison Table',
+    label: 'Comparison Table',
     badge: 'Table',
     description: 'Responsive dark/red header data table for comparisons & metrics',
     snippet: `\n| Architecture / Option | Typical Timeline | Scalability | Best Use Case |\n| :--- | :--- | :--- | :--- |\n| **Custom Next.js + AI Stack** | 4 – 8 Weeks | Enterprise-grade | High-growth SaaS & SEO-critical platforms |\n| **No-Code / Low-Code MVP** | 2 – 3 Weeks | Moderate | Early prototype validation |\n| **Legacy Monolith** | 12+ Weeks | High maintenance | Internal enterprise systems |\n`,
   },
   {
     id: 'tip',
-    label: '💡 Engineering Tip',
+    label: 'Engineering Tip',
     badge: 'Callout',
     description: 'Dark luxury callout box for expert advice and best practices',
     snippet: `\n:::tip\n### WebMavien Engineering Tip\nImplement server-side rendering (SSR) with structured JSON-LD schemas from day one—retrofitting technical SEO later costs 3x more engineering effort.\n:::\n`,
   },
   {
     id: 'warning',
-    label: '⚠️ Warning Box',
+    label: 'Warning Box',
     badge: 'Alert',
     description: 'Red alert box for common pitfalls, risks, or security mistakes',
     snippet: `\n:::warning\n### Critical Watch-Out\nNever expose raw LLM API keys or unvalidated database queries in client-side components. Always route sensitive operations through server endpoints.\n:::\n`,
   },
   {
     id: 'steps',
-    label: '🔢 Step-by-Step Cards',
+    label: 'Step-by-Step Cards',
     badge: 'Process',
     description: 'Numbered cards (1, 2, 3) for implementation roadmaps & workflows',
     snippet: `\n:::steps\n### Discovery & Architecture Blueprint\nDefine core user journeys, data models, and technical SEO requirements before writing code.\n---\n### Agile Sprint Execution\nBuild modular frontend and API layers with automated testing and continuous deployment.\n---\n### Performance & SEO Launch\nVerify Core Web Vitals, schema markup, and analytics tracking prior to production rollout.\n:::\n`,
@@ -1351,21 +1392,21 @@ export const BLOG_SNIPPETS = [
   },
   {
     id: 'faq',
-    label: '❓ FAQ Accordion',
+    label: 'FAQ Accordion',
     badge: 'SEO Schema',
     description: 'Expandable Q&A accordions (automatically generates Google FAQPage JSON-LD)',
     snippet: `\n:::faq\n### How long does it take to launch a production-ready MVP?\nMost custom web or AI MVPs take between 4 to 8 weeks from architecture blueprint to production deployment.\n### Does this architecture support technical SEO out of the box?\nYes. Every page includes server-rendered metadata, canonical URLs, and structured JSON-LD schema graphs.\n### Can we scale the platform after initial launch?\nAbsolutely. The modular Next.js and cloud database architecture scales horizontally without requiring a rewrite.\n:::\n`,
   },
   {
     id: 'cta',
-    label: '🎯 Conversion Banner',
+    label: 'Conversion Banner',
     badge: 'Lead Gen',
     description: 'Dark/red call-to-action banner with button inside the article',
     snippet: `\n:::cta\n### Ready to Scale Your Digital Product?\nBook a free 30-minute technical discovery session with WebMavien's senior architects.\nbutton: Book Strategy Call | /contact\n:::\n`,
   },
   {
     id: 'sources',
-    label: '📚 Sources & References',
+    label: 'Sources & References',
     badge: 'E-E-A-T',
     description: 'Authoritative reference list at the bottom of the article for Google E-E-A-T',
     snippet: `\n:::sources\n- Google Search Central — Structured Data Documentation | https://developers.google.com/search/docs/appearance/structured-data\n- Next.js Official Documentation — App Router & Metadata | https://nextjs.org/docs\n- Web.dev — Core Web Vitals & Performance Benchmarks | https://web.dev/vitals/\n:::\n`,

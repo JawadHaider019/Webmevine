@@ -31,8 +31,8 @@ const CATEGORY_INTROS = {
     'Headless Next.js e-commerce, checkout conversion optimization, and Core Web Vitals engineering.',
 };
 
-function getCategoryMap() {
-  const posts = getAllBlogs();
+async function getCategoryMap() {
+  const posts = await getAllBlogs();
   const map = new Map();
   for (const post of posts) {
     if (!post.category) continue;
@@ -45,13 +45,13 @@ function getCategoryMap() {
   return map;
 }
 
-export function generateStaticParams() {
-  return Array.from(getCategoryMap().keys()).map((category) => ({ category }));
+export async function generateStaticParams() {
+  return Array.from((await getCategoryMap()).keys()).map((category) => ({ category }));
 }
 
 export async function generateMetadata({ params }) {
   const { category } = await params;
-  const entry = getCategoryMap().get(category);
+  const entry = (await getCategoryMap()).get(category);
   if (!entry) return {};
   const url = `${SITE_URL}/blog/category/${entry.slug}`;
   const description =
@@ -74,7 +74,7 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogCategoryPage({ params }) {
   const { category } = await params;
-  const map = getCategoryMap();
+  const map = await getCategoryMap();
   const entry = map.get(category);
   if (!entry) notFound();
 

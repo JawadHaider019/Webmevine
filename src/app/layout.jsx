@@ -1,8 +1,6 @@
 import { Marcellus, Manrope } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import WhatsAppButton from "@/components/WhatsAppButton";
+import SiteChrome from "@/components/SiteChrome";
 import DeferredAnalytics from "@/components/DeferredAnalytics";
 
 const marcellus = Marcellus({
@@ -162,10 +160,9 @@ export default function RootLayout({ children }) {
         
       </head>
       <body className="antialiased">
-        <Navbar />
+        <SiteChrome position="header" />
         {children}
-        <Footer />
-        <WhatsAppButton />
+        <SiteChrome position="footer" />
         <DeferredAnalytics />
       </body>
     </html>

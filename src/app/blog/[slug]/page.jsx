@@ -3,16 +3,18 @@ import ArticleClientView from '@/components/ArticleClientView';
 import { getAllBlogs, getBlogBySlug, getRelatedBlogs } from '@/lib/blogs';
 import { parseArticleMarkdown } from '@/utils/articleParser';
 
-// Every post is pre-rendered at build time; unknown slugs return 404.
-export const dynamicParams = false;
+// Posts that exist at build time are pre-rendered. Posts published from
+// /admin afterwards are rendered on first request and then cached, so a new
+// article is live without a redeploy.
+export const dynamicParams = true;
 
-export function generateStaticParams() {
-  return getAllBlogs().map((post) => ({ slug: post.slug }));
+export async function generateStaticParams() {
+  return (await getAllBlogs()).map((post) => ({ slug: post.slug }));
 }
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const post = getBlogBySlug(slug);
+  const post = await getBlogBySlug(slug);
   if (!post) notFound();
 
   return (
@@ -20,7 +22,7 @@ export default async function BlogPostPage({ params }) {
       slug={slug}
       initialPost={post}
       initialParsed={parseArticleMarkdown(post.content || '', { extractLead: true })}
-      initialRelated={getRelatedBlogs(post, 3)}
+      initialRelated={await getRelatedBlogs(post, 3)}
     />
   );
 }

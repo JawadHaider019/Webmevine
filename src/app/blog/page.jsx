@@ -28,15 +28,16 @@ const blogJsonLd = {
   ],
 };
 
-// Static page: built once from src/data/blogs.json (article bodies are not sent to the browser).
-export default function BlogPage() {
+// Rendered from MongoDB and cached; the admin publish flow revalidates it.
+// Article bodies are not sent to the browser.
+export default async function BlogPage() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
       />
-      <BlogListingClient posts={getBlogSummaries()} />
+      <BlogListingClient posts={await getBlogSummaries()} />
     </>
   );
 }

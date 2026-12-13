@@ -6,7 +6,7 @@ const SITE_URL = 'https://webmavien.com';
 export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const slug = resolvedParams?.slug;
-  const post = getBlogBySlug(slug);
+  const post = await getBlogBySlug(slug);
 
   if (!post) {
     return {
@@ -75,7 +75,7 @@ export async function generateMetadata({ params }) {
 export default async function BlogArticleLayout({ children, params }) {
   const resolvedParams = await params;
   const slug = resolvedParams?.slug;
-  const post = getBlogBySlug(slug);
+  const post = await getBlogBySlug(slug);
 
   let jsonLdGraph = null;
 

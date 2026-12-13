@@ -58,7 +58,7 @@ export default async function ServicePage({ params }) {
   const proof = service.caseStudies
     .map((s) => caseStudies.find((c) => c.slug === s))
     .filter(Boolean);
-  const guides = service.guides.map((g) => getBlogBySlug(g)).filter(Boolean);
+  const guides = (await Promise.all(service.guides.map((g) => getBlogBySlug(g)))).filter(Boolean);
   const related = services.filter((s) => s.slug !== service.slug);
   const faqItems = service.faqs.map((f, i) => ({ id: i + 1, question: f.q, answer: f.a }));
 

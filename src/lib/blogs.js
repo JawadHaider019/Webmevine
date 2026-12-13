@@ -1,62 +1,74 @@
-// Static blog data layer. All posts live in src/data/blogs.json and are
-// bundled at build time, so blog pages are pre-rendered with no database calls.
-// To add or edit a post, edit src/data/blogs.json and redeploy.
+// Blog data layer. Posts live in MongoDB and are written from the /admin
+// editor; src/data/blogs.json is kept as a build-time fallback so the site
+// still renders if the database is unreachable or not yet seeded.
+//
+// Every export is async. All callers are server components, route handlers or
+// metadata functions, so they can await.
+import { unstable_cache } from 'next/cache';
 import blogsJson from '@/data/blogs.json';
+import { getBlogsCollection, isMongoConfigured } from '@/lib/mongodb';
+import { normalizeBlog } from '@/lib/blogSchema';
 
-const DEFAULT_IMAGE =
-  'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&auto=format&fit=crop&q=80';
+export const BLOGS_CACHE_TAG = 'blogs';
 
-function normalize(post) {
-  const readTime = String(post.readTime || '5').replace(/[^\d]/g, '') || '5';
-  const imageUrl = post.imageUrl || DEFAULT_IMAGE;
-  return {
-    ...post,
-    id: post.slug,
-    imageUrl,
-    image_url: imageUrl,
-    altText: post.altText || post.title,
-    breadcrumbTitle: post.breadcrumbTitle || post.title,
-    metaTitle: post.metaTitle || post.title,
-    excerpt: post.excerpt || post.metaDescription || '',
-    tags: Array.isArray(post.tags) ? post.tags : [],
-    author: post.author || 'WebMavien Engineering Team',
-    authorRole: post.authorRole || 'Senior Full-Stack & AI Architects',
-    authorBio:
-      post.authorBio ||
-      'The WebMavien Engineering Team specializes in high-performance Next.js architectures, custom AI agent workflows, and scalable SaaS platforms.',
-    readTime,
-    read_time: `${readTime} Min. Read`,
-    updatedAt: post.updatedAt || post.createdAt,
-  };
+const PROJECTION = { _id: 0 };
+
+function fromJsonFallback() {
+  return blogsJson.map(normalizeBlog).sort(byNewest);
 }
 
-// Newest first
-const ALL_POSTS = blogsJson
-  .map(normalize)
-  .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
-
-/** All posts, newest first. */
-export function getAllBlogs() {
-  return ALL_POSTS;
+function byNewest(a, b) {
+  return new Date(b.createdAt) - new Date(a.createdAt);
 }
 
-/** All posts without the article body: for listings, where the body is not needed. */
-export function getBlogSummaries() {
-  return ALL_POSTS.map(({ content, ...summary }) => summary);
+async function loadPublishedBlogs() {
+  if (!isMongoConfigured()) return fromJsonFallback();
+  try {
+    const collection = await getBlogsCollection();
+    const docs = await collection
+      .find({ status: { $ne: 'draft' } }, { projection: PROJECTION })
+      .sort({ createdAt: -1 })
+      .toArray();
+    // An empty collection means the migration has not run yet.
+    if (!docs.length) return fromJsonFallback();
+    return docs.map(normalizeBlog).filter((p) => p.slug && p.title).sort(byNewest);
+  } catch (err) {
+    console.error('[blogs] MongoDB read failed, serving bundled JSON instead:', err.message);
+    return fromJsonFallback();
+  }
 }
 
-/** A single post by slug, or null. */
-export function getBlogBySlug(slug) {
+// Cached across requests and invalidated by revalidateTag(BLOGS_CACHE_TAG)
+// whenever the admin publishes, updates or deletes a post.
+const getCachedBlogs = unstable_cache(loadPublishedBlogs, ['published-blogs'], {
+  tags: [BLOGS_CACHE_TAG],
+  revalidate: 3600,
+});
+
+/** All published posts, newest first. */
+export async function getAllBlogs() {
+  return getCachedBlogs();
+}
+
+/** Published posts without the article body: for listings. */
+export async function getBlogSummaries() {
+  const posts = await getAllBlogs();
+  return posts.map(({ content, ...summary }) => summary);
+}
+
+/** A single published post by slug, or null. */
+export async function getBlogBySlug(slug) {
   if (!slug) return null;
-  const decoded = decodeURIComponent(slug).trim();
-  return ALL_POSTS.find((p) => p.slug === decoded) || null;
+  const decoded = decodeURIComponent(String(slug)).trim();
+  const posts = await getAllBlogs();
+  return posts.find((p) => p.slug === decoded) || null;
 }
 
-/** Up to `limit` related posts: same category first, then newest. Bodies are omitted. */
-export function getRelatedBlogs(post, limit = 3) {
+/** Up to `limit` related posts: same category first, then newest. Bodies omitted. */
+export async function getRelatedBlogs(post, limit = 3) {
   if (!post) return [];
   const category = (post.category || '').toLowerCase();
-  const others = getBlogSummaries().filter((p) => p.slug !== post.slug);
+  const others = (await getBlogSummaries()).filter((p) => p.slug !== post.slug);
   const same = others.filter((p) => (p.category || '').toLowerCase() === category);
   const rest = others.filter((p) => (p.category || '').toLowerCase() !== category);
   return [...same, ...rest].slice(0, limit);

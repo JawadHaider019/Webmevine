@@ -8,7 +8,7 @@ const SITE_URL = 'https://webmavien.com';
 export const dynamic = 'force-static';
 
 export async function GET() {
-  const blogPosts = getAllBlogs();
+  const blogPosts = await getAllBlogs();
 
   const lines = [
     '# WebMavien — Full Agency & Engineering Context',

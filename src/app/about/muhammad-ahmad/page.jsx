@@ -44,8 +44,8 @@ const TECH_STACK = [
   'Technical SEO & Core Web Vitals',
 ];
 
-export default function MuhammadAhmadPage() {
-  const articles = getBlogSummaries().slice(0, 6);
+export default async function MuhammadAhmadPage() {
+  const articles = (await getBlogSummaries()).slice(0, 6);
   const featuredStudies = caseStudies.slice(0, 3);
 
   const jsonLd = {
