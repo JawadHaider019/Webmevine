@@ -11,8 +11,10 @@ import { getBlogBySlug } from '@/lib/blogs';
 
 const SITE_URL = 'https://webmavien.com';
 
-// Every service page is pre-rendered at build time; unknown slugs return 404.
-export const dynamicParams = false;
+// Service pages are pre-rendered at build time. Dynamic params stay enabled
+// so a page can be re-rendered on demand after the blog cache is revalidated
+// (this route reads blog guides); unknown slugs still return 404 below.
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -61,6 +63,8 @@ export default async function ServicePage({ params }) {
   const guides = (await Promise.all(service.guides.map((g) => getBlogBySlug(g)))).filter(Boolean);
   const related = services.filter((s) => s.slug !== service.slug);
   const faqItems = service.faqs.map((f, i) => ({ id: i + 1, question: f.q, answer: f.a }));
+  // A service may define its own steps; otherwise the standard delivery process applies.
+  const processSteps = service.processSteps || PROCESS_STEPS;
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -107,12 +111,28 @@ export default async function ServicePage({ params }) {
         heading={service.heading}
         headingAccent={service.headingAccent}
         subheading={service.subheading}
-        ctaText="Book a Free Strategy Call"
-        ctaLink="/contact"
+        ctaText={service.heroCta?.text || 'Book a Free Strategy Call'}
+        ctaLink={service.heroCta?.link || '/contact'}
         gradientFrom="from-black"
         gradientVia="via-red-700"
         gradientTo="to-black"
-      />
+      >
+        {service.heroSecondary || service.heroTrust ? (
+          <div className="mt-6 flex flex-col items-center gap-4">
+            {service.heroSecondary ? (
+              <Link
+                href={service.heroSecondary.link}
+                className="font-['Manrope'] text-sm font-semibold text-white/90 underline decoration-white/40 underline-offset-4 transition hover:text-white hover:decoration-white"
+              >
+                {service.heroSecondary.text}
+              </Link>
+            ) : null}
+            {service.heroTrust ? (
+              <p className="font-['Manrope'] text-xs text-white/70">{service.heroTrust}</p>
+            ) : null}
+          </div>
+        ) : null}
+      </HeroSection>
 
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
@@ -138,6 +158,18 @@ export default async function ServicePage({ params }) {
             <p className="font-['Manrope'] text-gray-700 text-base md:text-lg leading-relaxed">
               {service.intro}
             </p>
+            {service.crossLink ? (
+              <p className="font-['Manrope'] text-gray-700 text-base mt-4">
+                {service.crossLink.before}{' '}
+                <Link
+                  href={service.crossLink.href}
+                  className="text-red-600 font-semibold underline underline-offset-4 hover:text-red-700"
+                >
+                  {service.crossLink.anchor}
+                </Link>{' '}
+                {service.crossLink.after}
+              </p>
+            ) : null}
           </div>
           <ul className="space-y-4 bg-zinc-50 border border-gray-200 rounded-2xl p-6 sm:p-8">
             {service.highlights.map((h) => (
@@ -165,7 +197,7 @@ export default async function ServicePage({ params }) {
             </div>
             <div>
               <dt className="text-xs font-bold uppercase tracking-wider text-red-600 mb-1">Timeline</dt>
-              <dd className="text-gray-800 font-medium">21–28 days</dd>
+              <dd className="text-gray-800 font-medium">{service.timeline || '21–28 days'}</dd>
             </div>
             <div>
               <dt className="text-xs font-bold uppercase tracking-wider text-red-600 mb-1">Engagement Model</dt>
@@ -185,11 +217,39 @@ export default async function ServicePage({ params }) {
         </div>
       </section>
 
-      {/* Deliverables */}
-      <section className="bg-zinc-50 border-y border-gray-200 py-16">
+      {/* Problem the service solves (optional) */}
+      {service.problems ? (
+        <section className="bg-zinc-50 border-y border-gray-200 py-16">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-['Marcellus'] text-3xl md:text-4xl text-gray-900 text-center mb-10">
+              {service.problems.heading}
+            </h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {service.problems.items.map((item) => (
+                <div
+                  key={item.title}
+                  className="bg-white rounded-2xl border border-gray-200 border-l-4 border-l-red-600 p-6"
+                >
+                  <h3 className="font-['Marcellus'] text-lg text-gray-900 mb-2">{item.title}</h3>
+                  <p className="font-['Manrope'] text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Deliverables. The problem section above already uses the tinted
+          background, so this one alternates only when that section is shown,
+          which keeps every other service page exactly as it was. */}
+      <section
+        className={`py-16 border-y border-gray-200 ${
+          service.problems ? 'bg-white' : 'bg-zinc-50'
+        }`}
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="font-['Marcellus'] text-3xl md:text-4xl text-gray-900 text-center mb-3">
-            What We Build
+            {service.deliverablesHeading || 'What We Build'}
           </h2>
           <p className="font-['Manrope'] text-gray-600 text-center max-w-2xl mx-auto mb-10">
             Everything included in our {service.name.toLowerCase()} service.
@@ -209,16 +269,20 @@ export default async function ServicePage({ params }) {
       </section>
 
       {/* Process */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <section id="process" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 scroll-mt-24">
         <h2 className="font-['Marcellus'] text-3xl md:text-4xl text-gray-900 text-center mb-3">
-          How We Deliver in 21–28 Days
+          {service.processHeading || 'How We Deliver in 21–28 Days'}
         </h2>
         <p className="font-['Manrope'] text-gray-600 text-center max-w-2xl mx-auto mb-10">
           An agreed scope, weekly demos and a clear launch date.{' '}
           <Link href="/process" className="text-red-600 font-semibold hover:underline">See our full process</Link>.
         </p>
-        <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {PROCESS_STEPS.map((step) => (
+        <ol
+          className={`grid sm:grid-cols-2 gap-5 ${
+            processSteps.length > 4 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+          }`}
+        >
+          {processSteps.map((step) => (
             <li key={step.week} className="rounded-2xl border border-gray-200 p-6">
               <span className="inline-block px-3 py-1 rounded-full bg-red-50 text-red-700 text-[11px] font-bold uppercase tracking-wider">
                 {step.week}
@@ -341,6 +405,102 @@ export default async function ServicePage({ params }) {
         </section>
       )}
 
+      {/* Comparison table (optional) */}
+      {service.comparison ? (
+        <section className="bg-zinc-50 border-y border-gray-200 py-16">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="font-['Marcellus'] text-3xl md:text-4xl text-gray-900 text-center mb-3">
+              {service.comparison.heading}
+            </h2>
+            {service.comparison.intro ? (
+              <p className="font-['Manrope'] text-gray-600 text-center max-w-2xl mx-auto mb-10">
+                {service.comparison.intro}
+              </p>
+            ) : null}
+            <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white">
+              <table className="w-full border-collapse font-['Manrope'] text-sm">
+                <thead>
+                  <tr className="bg-gradient-to-r from-black to-red-950 text-white text-left">
+                    {service.comparison.columns.map((col) => (
+                      <th key={col} className="px-5 py-4 font-semibold whitespace-nowrap">
+                        {col}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {service.comparison.rows.map((row, i) => (
+                    <tr
+                      key={row[0]}
+                      className={i % 2 === 1 ? 'bg-zinc-50/70 align-top' : 'bg-white align-top'}
+                    >
+                      {row.map((cell, j) => (
+                        <td
+                          key={j}
+                          className={`px-5 py-4 border-t border-gray-200 ${
+                            j === 0 ? 'font-semibold text-gray-900' : 'text-gray-600'
+                          }`}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {/* Who it is for (optional) */}
+      {service.audience ? (
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <h2 className="font-['Marcellus'] text-3xl md:text-4xl text-gray-900 text-center mb-3">
+            {service.audience.heading}
+          </h2>
+          {service.audience.intro ? (
+            <p className="font-['Manrope'] text-gray-600 text-center max-w-2xl mx-auto mb-10">
+              {service.audience.intro}
+            </p>
+          ) : null}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {service.audience.items.map((item) => (
+              <div key={item.title} className="rounded-2xl border border-gray-200 p-6">
+                <div className="flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-red-600 shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="font-['Marcellus'] text-lg text-gray-900 mb-1.5">{item.title}</h3>
+                    <p className="font-['Manrope'] text-sm text-gray-600 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {/* Pricing approach (optional; no figures, per project rules) */}
+      {service.pricing ? (
+        <section className="bg-zinc-50 border-y border-gray-200 py-16">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 className="font-['Marcellus'] text-3xl md:text-4xl text-gray-900 mb-4">
+              {service.pricing.heading}
+            </h2>
+            <p className="font-['Manrope'] text-gray-700 text-base md:text-lg leading-relaxed">
+              {service.pricing.body}
+            </p>
+            <div className="mt-8">
+              <Link href="/contact" className="inline-block">
+                <GlowingButton glowColor="220, 38, 38" variant="primary">
+                  {service.finalCta?.buttonText || 'Book a Free Strategy Call'}
+                </GlowingButton>
+              </Link>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       {/* Related guides */}
       {guides.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -378,14 +538,15 @@ export default async function ServicePage({ params }) {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <div className="rounded-3xl bg-gradient-to-br from-black via-zinc-900 to-red-950 p-8 sm:p-12 text-white text-center border border-red-500/20">
           <h2 className="font-['Marcellus'] text-2xl sm:text-4xl mb-3">
-            Ready to Start Your {service.name} Project?
+            {service.finalCta?.heading || `Ready to Start Your ${service.name} Project?`}
           </h2>
           <p className="font-['Manrope'] text-zinc-300 max-w-2xl mx-auto mb-8">
-            Book a free 30-minute strategy call. We will map your scope, recommend the right stack and send a written plan and timeline.
+            {service.finalCta?.body ||
+              'Book a free 30-minute strategy call. We will map your scope, recommend the right stack and send a written plan and timeline.'}
           </p>
           <Link href="/contact" className="inline-block">
             <GlowingButton glowColor="255, 255, 255" variant="primary">
-              Book Your Free Strategy Call
+              {service.finalCta?.buttonText || 'Book Your Free Strategy Call'}
             </GlowingButton>
           </Link>
         </div>
