@@ -5,7 +5,9 @@ import { getAllBlogs } from '@/lib/blogs';
 
 const SITE_URL = 'https://webmavien.com';
 
-export const dynamicParams = false;
+// Pre-rendered per category, but re-renderable on demand after a blog
+// publish revalidates the cache. Unknown categories still return 404 below.
+export const dynamicParams = true;
 
 export function slugifyCategory(cat = '') {
   return String(cat)

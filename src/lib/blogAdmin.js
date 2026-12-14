@@ -104,10 +104,11 @@ export async function deletePost(slug) {
  * visible immediately instead of after the next revalidation window.
  */
 export async function refreshBlogCaches(...slugs) {
+  // One tag covers every route that reads blog data: the listing, the
+  // articles, the category pages, the home page, the sitemap and llms.txt.
   revalidateTag(BLOGS_CACHE_TAG);
-  revalidatePath('/blog');
-  revalidatePath('/');
-  revalidatePath('/sitemap.xml');
+  // The article's own URL is revalidated by path too, so a brand new slug is
+  // rendered on the first request rather than on the second.
   for (const slug of new Set(slugs.filter(Boolean))) {
     revalidatePath(`/blog/${slug}`);
   }
