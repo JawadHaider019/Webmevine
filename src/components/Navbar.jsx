@@ -511,7 +511,7 @@ export default function Navbar() {
                   transition={{ duration: 0.3, delay: 0.7 }}
                   className="mt-8 text-center"
                 >
-                  <p className="text-[8px] text-gray-400 tracking-[0.3em] uppercase">© {currentYear} WebMavien</p>
+                  <p className="text-[8px] text-gray-400 tracking-[0.3em] uppercase">© {currentYear} WebMavien LLC</p>
                 </motion.div>
               </div>
             </motion.div>

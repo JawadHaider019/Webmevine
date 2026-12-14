@@ -125,12 +125,14 @@ export default async function CaseStudyDetailLayout({ children, params }) {
         '@type': 'Organization',
         '@id': `${SITE_URL}/#organization`,
         name: 'WebMavien',
+        legalName: 'WebMavien LLC',
         url: SITE_URL,
       },
       publisher: {
         '@type': 'Organization',
         '@id': `${SITE_URL}/#organization`,
         name: 'WebMavien',
+        legalName: 'WebMavien LLC',
         url: SITE_URL,
         logo: {
           '@type': 'ImageObject',
@@ -156,6 +158,7 @@ export default async function CaseStudyDetailLayout({ children, params }) {
               '@type': 'Organization',
               '@id': `${SITE_URL}/#organization`,
               name: 'WebMavien',
+              legalName: 'WebMavien LLC',
               url: SITE_URL,
               image: `${SITE_URL}/logo.png`,
             },

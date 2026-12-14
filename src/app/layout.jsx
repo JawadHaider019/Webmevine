@@ -25,8 +25,8 @@ export const metadata = {
   description: "Web and SaaS development agency building custom websites, AI MVPs and Bubble.io apps in 21 days, or your money back. Book a free strategy call.",
   keywords: ["Web Development", "AI Solutions", "SaaS Development", "MVP Builder", "WebMavien", "Bubble.io", "React JS"],
   authors: [{ name: "WebMavien Team" }],
-  creator: "WebMavien",
-  publisher: "WebMavien",
+  creator: "WebMavien LLC",
+  publisher: "WebMavien LLC",
   formatDetection: {
     email: false,
     address: false,

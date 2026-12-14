@@ -129,6 +129,7 @@ export default async function BlogArticleLayout({ children, params }) {
         worksFor: {
           '@type': 'Organization',
           name: 'WebMavien',
+          legalName: 'WebMavien LLC',
           url: SITE_URL,
         },
       },
@@ -156,6 +157,7 @@ export default async function BlogArticleLayout({ children, params }) {
         publisher: {
           '@type': 'Organization',
           name: 'WebMavien',
+          legalName: 'WebMavien LLC',
           url: SITE_URL,
           logo: {
             '@type': 'ImageObject',
