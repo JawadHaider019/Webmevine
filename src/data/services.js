@@ -89,6 +89,12 @@ export const services = [
   },
   {
     slug: "custom-crm-development",
+    crossLink: {
+      before: "Still running your pipeline from a workbook?",
+      anchor: "convert Excel to a web app",
+      href: "/services/convert-excel-to-web-app",
+      after: "first, then grow into a full CRM.",
+    },
     name: "Custom CRM Development",
     metaTitle: "Custom CRM Development Company | WebMavien",
     metaDescription:
@@ -130,6 +136,12 @@ export const services = [
   },
   {
     slug: "business-process-automation",
+    crossLink: {
+      before: "If the process you want to automate lives in a spreadsheet, you can",
+      anchor: "convert Excel to a web app",
+      href: "/services/convert-excel-to-web-app",
+      after: "as the first step.",
+    },
     name: "Business Process Automation",
     metaTitle: "Business Process Automation Services | WebMavien",
     metaDescription:
@@ -335,6 +347,115 @@ export const services = [
       { q: "How long does it take to build a marketplace?", a: "A focused marketplace MVP with the five core modules typically takes about 4 to 8 weeks, depending on payment complexity and integrations." },
       { q: "Should I build my marketplace on Bubble.io or Next.js?", a: "Bubble.io is a strong choice for validating a marketplace quickly. Next.js is better when SEO for listing pages, performance and complex logic are central to growth." },
       { q: "How do you stop buyers and sellers going around the platform?", a: "By giving both sides value they only get on the platform: payment protection, reviews that count only for on-platform transactions, useful seller tools and contact details revealed after booking." },
+    ],
+  },
+  {
+    slug: "convert-excel-to-web-app",
+    name: "Excel to Web App Development",
+    metaTitle: "Convert Excel to Web App | Custom Spreadsheet Software | WebMavien",
+    metaDescription:
+      "We turn your Excel spreadsheets into secure web apps with logins, forms, live dashboards and automation. Fixed price, full code ownership.",
+    kicker: "Excel to Web App Development",
+    heading: "Convert Your Excel Spreadsheet Into a",
+    headingAccent: "Custom Web App",
+    subheading:
+      "Your business runs on spreadsheets, but they slow you down. We turn them into a secure web app with logins, simple forms, live dashboards and automation, built around how your team really works.",
+    intro:
+      "WebMavien converts the spreadsheets your business depends on into secure, custom web applications. Your sheets become proper database tables, your formulas become business rules, and your team gets logins, guided forms and live dashboards in the browser. We import your existing data, run the new app alongside the old file until you trust it, and hand over full ownership of the code.",
+    // Two hero actions and a trust line, as set out in the brief.
+    heroCta: { text: "Get a Free Spreadsheet Review", link: "/contact" },
+    heroSecondary: { text: "See How It Works", link: "#process" },
+    heroTrust: "100+ web apps built since 2020 · Fixed-price milestones · You own the code",
+    timeline: "3–8 weeks",
+    processHeading: "How We Convert Your Spreadsheet",
+    highlights: [
+      "Built around the workflow your spreadsheet already describes",
+      "Your existing data imported and cleaned before launch",
+      "Role-based logins, so prices, salaries and margins stay private",
+      "Full code ownership, with no per-user software fees",
+    ],
+    // Section 2 of the brief: the problem, as six cards.
+    problems: {
+      heading: "Is Your Spreadsheet Holding Your Business Back?",
+      items: [
+        { title: "Version chaos", desc: "Many copies emailed around, and nobody knows which one is right." },
+        { title: "Hours of copy-paste", desc: "Staff move data by hand every week." },
+        { title: "Hidden mistakes", desc: "One wrong formula breaks your totals." },
+        { title: "No access control", desc: "Everyone can see prices, salaries and margins." },
+        { title: "Slow and fragile", desc: "Big files crash, and only one person knows how it works." },
+        { title: "No customer access", desc: "Clients cannot log in to see their orders or status." },
+      ],
+    },
+    // Section 3: what you get instead. Also feeds the Service schema catalogue.
+    deliverablesHeading: "What You Get Instead",
+    deliverables: [
+      { title: "Secure Logins With Roles", desc: "Separate access for owner, manager, staff and customer, so each person sees only what they should." },
+      { title: "Smart Forms", desc: "Dropdowns, required fields and validation that stop bad data before it is saved." },
+      { title: "Live Dashboards and Reports", desc: "Totals and status that are always current, with no weekly rebuild by hand." },
+      { title: "Automatic Emails and Invoices", desc: "Reminders, status updates and invoices sent by the app instead of by someone remembering." },
+      { title: "Customer or Partner Portal", desc: "Optional logins so clients can check their own orders, bookings or job status." },
+      { title: "Works on Any Device", desc: "Any modern browser, on desktop, tablet or phone, with nothing to install." },
+      { title: "Full Change History", desc: "A log of who changed what and when, so a wrong edit is never a mystery." },
+      { title: "Export to Excel or CSV", desc: "Your team and your accountant can still pull the data into a spreadsheet whenever they need it." },
+    ],
+    // Section 4: a six-step process specific to a spreadsheet conversion.
+    processSteps: [
+      { week: "Step 1", title: "Map your spreadsheet", desc: "We go through every sheet, column and formula to understand what the file actually does." },
+      { week: "Step 2", title: "Find the core workflow", desc: "We identify the one process that matters most, so the first release solves a real problem." },
+      { week: "Step 3", title: "Design the database and user roles", desc: "Sheets become related tables, and we agree who is allowed to see and change each part." },
+      { week: "Step 4", title: "Design simple screens", desc: "Clear forms and dashboards for each role, reviewed with you before any code is written." },
+      { week: "Step 5", title: "Build the app and import your data", desc: "We build the app and bring your existing spreadsheet records across, cleaned and checked." },
+      { week: "Step 6", title: "Launch side by side, then switch off the old file", desc: "Both run together until you trust the app, then the spreadsheet is retired for good." },
+    ],
+    // Section 5: the same comparison as the guide this page links to.
+    comparison: {
+      heading: "Excel vs Custom Web App",
+      intro: "The same comparison we use in our guide to turning a spreadsheet into a web app.",
+      columns: ["Feature", "Excel Spreadsheet", "Custom Web App"],
+      rows: [
+        ["Working together", 'Shared files, version clashes, "who changed this?"', "Everyone works on the same live data"],
+        ["Access control", "Whole file or nothing", "Each role sees only its own screens and data"],
+        ["Data entry", "Free typing in any cell", "Forms with dropdowns and checks that stop bad data"],
+        ["Reports", "Built by hand, often weekly", "Live dashboards, always up to date"],
+        ["Automation", "Manual copy-paste, macros that break", "Automatic emails, reminders, invoices and status updates"],
+        ["Mobile use", "Hard to use on a phone", "Works in any browser, on any device"],
+        ["History", "Hard to see who changed what", "Full log of every change"],
+      ],
+    },
+    // Section 6: who it is for.
+    audience: {
+      heading: "Built for Businesses That Run on Spreadsheets",
+      intro: "If one of these is currently a workbook, it is a good candidate for conversion.",
+      items: [
+        { title: "Order and inventory tracking", desc: "Stock levels, suppliers and order status in one place instead of several tabs." },
+        { title: "Bookings and scheduling", desc: "Appointments, resources and availability without double-booking." },
+        { title: "Client and project tracking", desc: "Every client, project and deadline visible to the people who need it." },
+        { title: "Quotes and invoicing", desc: "Quotes that become invoices, numbered and sent automatically." },
+        { title: "Field service jobs", desc: "Jobs assigned, updated from a phone on site and closed off with photos or notes." },
+        { title: "Internal approvals", desc: "Requests that move through the right people, with a record of each decision." },
+      ],
+    },
+    // Section 7: pricing, stated without figures, per project rules.
+    pricing: {
+      heading: "Fixed Price, Clear Milestones",
+      body: "Every project is fixed price. Before we start, you get a written proposal with the scope, timeline and price for each milestone. No hourly surprises. You fully own the code.",
+    },
+    finalCta: {
+      heading: "Send Us Your Spreadsheet",
+      body: "Share your spreadsheet and how your team uses it. We'll reply with a clear plan and a fixed-price proposal.",
+      buttonText: "Get a Free Spreadsheet Review",
+    },
+    stack: ["React", "Next.js", "Node.js", "PostgreSQL", "MongoDB", "Prisma", "Tailwind CSS", "Vercel", "SheetJS"],
+    // No case studies are listed: the brief asked for no client proof on this page.
+    caseStudies: [],
+    guides: ["turn-excel-spreadsheet-into-web-app", "excel-crm-vs-custom-crm"],
+    faqs: [
+      { q: "Can you turn my Excel spreadsheet into a web app?", a: "Yes. Your sheets become database tables, your formulas become business rules, and your team gets logins, forms and dashboards in the browser. We import your existing data so nothing is lost." },
+      { q: "How long does it take?", a: "A focused app with one main workflow often takes 3 to 8 weeks. Bigger systems with several roles or a customer portal take longer." },
+      { q: "Will I lose my data?", a: "No. We clean and import your existing spreadsheet data before launch." },
+      { q: "Do I own the code?", a: "Yes. You get full code ownership when the project is done." },
+      { q: "Is this better than a no-code tool?", a: "No-code tools are fine for small internal tools, but you pay per user and are limited by the platform. A custom web app has no per-user software fees and grows with your business." },
+      { q: "Can I still export to Excel?", a: "Yes. We add CSV/Excel export so your team or accountant can still use spreadsheets when needed." },
     ],
   },
 ];

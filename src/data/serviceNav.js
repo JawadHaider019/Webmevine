@@ -9,6 +9,7 @@ export const serviceNav = [
   { slug: "marketplace-development", name: "Marketplace Development", category: "E-Commerce & Marketplaces" },
   { slug: "custom-crm-development", name: "Custom CRM Development", category: "Business Solutions" },
   { slug: "business-process-automation", name: "Business Process Automation", category: "Business Solutions" },
+  { slug: "convert-excel-to-web-app", name: "Excel to Web App", category: "Business Solutions" },
 ];
 
 // Services grouped into mega-menu columns, in display order.
