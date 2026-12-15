@@ -58,7 +58,7 @@ export default function AboutLayout({ children }) {
         image: `${SITE_URL}/founder-webmavien.png`,
         sameAs: ['https://www.linkedin.com/company/web-mavien'],
         description:
-          'Founder of WebMavien with 8+ years of experience building React, Next.js and Bubble.io websites, SaaS MVPs and AI-powered platforms, with 100+ projects delivered.',
+          'Founder of WebMavien, building React, Next.js and Bubble.io websites, SaaS MVPs and AI-powered platforms since 2020, with 100+ projects delivered.',
         worksFor: { '@id': `${SITE_URL}/#organization` },
         knowsAbout: [
           'React and Next.js development',

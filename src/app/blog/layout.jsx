@@ -3,13 +3,13 @@ const SITE_URL = 'https://webmavien.com';
 export const metadata = {
   title: 'SaaS, MVP, CRM & E-Commerce Development Blog',
   description:
-    'Practical guides on SaaS and MVP development, custom CRMs, AI products and Next.js e-commerce for founders and businesses in the UK, USA and UAE.',
+    'Practical guides on SaaS and MVP development, custom CRMs, AI products and Next.js e-commerce for founders and businesses in the UK, USA, Germany and UAE.',
   keywords: [
     'SaaS Development Cost 2026',
     'MVP Development Agency',
     'Custom CRM vs HubSpot Cost',
     'Next.js E-Commerce Agency',
-    'Hire React Developer UK USA UAE',
+    'Hire React Developer UK USA Germany UAE',
     'Bubble.io vs React Next.js',
     'Two-Sided Marketplace Development',
     'AI SaaS MVP 21 Days',

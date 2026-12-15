@@ -128,7 +128,8 @@ export default function RootLayout({ children }) {
                   "telephone": "+1 (520) 367-2261",
                   "sameAs": [
                     "https://www.linkedin.com/company/web-mavien",
-                    "https://www.instagram.com/webmavien"
+                    "https://www.instagram.com/webmavien",
+                    "https://www.tiktok.com/@webmavien"
                   ],
                   "areaServed": [
                     { "@type": "Country", "name": "United Kingdom" },

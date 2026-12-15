@@ -18,7 +18,7 @@ export const metadata = {
   openGraph: {
     title: 'Muhammad Ahmad — Founder & Lead Engineer | WebMavien',
     description:
-      '8+ years of full-stack engineering experience and 100+ delivered websites, SaaS MVPs, custom CRMs, and AI platforms.',
+      'Full-stack engineer since 2020 with 100+ delivered websites, SaaS MVPs, custom CRMs, and AI platforms.',
     url: `${SITE_URL}/about/muhammad-ahmad`,
     siteName: 'WebMavien',
     type: 'profile',
@@ -40,6 +40,7 @@ const TECH_STACK = [
   'MongoDB',
   'Bubble.io',
   'OpenAI & Claude APIs',
+  'Cloud & VPS Deployment (Vercel, Render, Hostinger, IONOS, Strato)',
   'Stripe & Stripe Connect',
   'Technical SEO & Core Web Vitals',
 ];
@@ -73,7 +74,7 @@ export default async function MuhammadAhmadPage() {
         url: `${SITE_URL}/about/muhammad-ahmad`,
         image: `${SITE_URL}/founder-webmavien.png`,
         description:
-          'Founder and Lead Engineer at WebMavien with 8+ years of experience building React, Next.js, Bubble.io, custom CRM, and AI-powered SaaS platforms for startups and SMEs in the US, UK, EU, and UAE.',
+          'Founder and Lead Engineer at WebMavien, building React, Next.js, Bubble.io, custom CRM, and AI-powered SaaS platforms since 2020 for startups and SMEs in the US, UK, Germany, EU, and UAE.',
         sameAs: [LINKEDIN_URL],
         worksFor: { '@id': `${SITE_URL}/#organization` },
         knowsAbout: TECH_STACK,
@@ -134,13 +135,14 @@ export default async function MuhammadAhmadPage() {
               <Link href="/" className="text-red-600 font-semibold hover:underline">WebMavien</Link>,
               leading senior full-stack squads that ship custom websites, AI-powered SaaS MVPs,
               custom CRMs, and high-converting e-commerce stores in 21–28 days for founders across
-              the US, UK, EU, and UAE.
+              the US, UK, Germany, EU, and UAE.
             </p>
 
             <p className="font-['Manrope'] text-zinc-600 text-sm sm:text-base leading-relaxed">
-              With 8+ years of hands-on engineering across React, Next.js, Node.js, PostgreSQL,
-              Bubble.io, and production OpenAI/Claude workflows, he oversees product scoping,
-              system architecture, technical SEO, and code ownership handover on every build.
+              Since 2020, hands-on engineering across React, Next.js, Node.js, PostgreSQL,
+              Bubble.io, and production OpenAI/Claude workflows—overseeing product scoping,
+              system architecture, technical SEO, cloud &amp; VPS deployment (Vercel, Render,
+              Hostinger, IONOS, Strato), and code ownership handover on every build.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">

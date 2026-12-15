@@ -458,6 +458,46 @@ export const services = [
       { q: "Can I still export to Excel?", a: "Yes. We add CSV/Excel export so your team or accountant can still use spreadsheets when needed." },
     ],
   },
+  {
+    slug: "cloud-vps-deployment",
+    name: "Cloud & VPS Deployment",
+    metaTitle: "Cloud & VPS Deployment Services (Vercel, Render, Hostinger) | WebMavien",
+    metaDescription:
+      "Production deployment on non-VPS cloud platforms (Vercel, Render) and VPS servers (Hostinger, Strato, IONOS, Hetzner) with SSL, CI/CD and full ownership.",
+    kicker: "Cloud, VPS & Managed Hosting Deployment",
+    heading: "Production Deployment on",
+    headingAccent: "Cloud & VPS",
+    subheading:
+      "Whether you prefer serverless cloud hosting like Vercel and Render or a dedicated VPS on Hostinger, Strato, or IONOS, we configure fast, secure infrastructure you own 100%.",
+    intro:
+      "Choosing and configuring the right hosting stack is critical for speed, EU/US data compliance, and predictable operating costs. WebMavien handles end-to-end deployment for both non-VPS managed platforms (Vercel, Render, Cloudflare, Railway) and Linux VPS servers (Hostinger, Strato, IONOS, Hetzner, DigitalOcean, AWS) — including reverse proxies, SSL, automated CI/CD, database backups, and domain/DNS setup directly in your own accounts.",
+    highlights: [
+      "Non-VPS managed cloud: Vercel, Render, Cloudflare, Railway & Netlify",
+      "VPS & European/US hosting: Hostinger, Strato, IONOS, Hetzner & AWS",
+      "Automated GitHub CI/CD, Docker, Nginx, PM2, SSL & zero-downtime releases",
+      "100% account ownership — deployed directly under your billing and credentials",
+    ],
+    deliverables: [
+      { title: "Non-VPS Managed Cloud", desc: "Serverless and PaaS deployments on Vercel, Render, Railway, and Cloudflare with edge caching and preview environments." },
+      { title: "VPS Server Provisioning", desc: "Hardened Ubuntu/Debian VPS setup on Hostinger, Strato, IONOS, Hetzner, or DigitalOcean with Nginx, PM2, and Docker." },
+      { title: "Automated CI/CD Pipelines", desc: "GitHub Actions and push-to-deploy workflows so updates ship reliably without manual SSH steps." },
+      { title: "Domains, DNS & SSL", desc: "Custom domain routing, Cloudflare DNS, automated Let's Encrypt SSL certificates, and HTTP/2+ security headers." },
+      { title: "Database & Storage Hosting", desc: "Managed or self-hosted PostgreSQL, MongoDB, Redis, and Cloudinary/S3 media storage with automated backups." },
+      { title: "Monitoring & Handover", desc: "Uptime alerts, log management, firewall hardening, and full root/account handover documentation." },
+    ],
+    stack: ["Vercel", "Render", "Hostinger VPS", "Strato", "IONOS", "Hetzner", "Docker", "Nginx", "Cloudflare", "GitHub Actions"],
+    caseStudies: ["campuna", "cvb-office", "zola"],
+    guides: [
+      "vibe-coded-app-to-production",
+      "how-to-choose-web-development-agency",
+    ],
+    faqs: [
+      { q: "What is the difference between non-VPS (Vercel, Render) and VPS hosting (Hostinger, Strato, IONOS)?", a: "Non-VPS platforms like Vercel and Render manage scaling, SSL, and deployments automatically with minimal server maintenance. VPS providers like Hostinger, Strato, and IONOS give you a dedicated virtual server with predictable flat monthly costs, full Linux root control, and EU/German data residency options." },
+      { q: "Can you deploy Next.js, Node.js, or full-stack apps to Hostinger, Strato, or IONOS?", a: "Yes. We regularly deploy Next.js, React, Node.js, and Python/Docker backends on Hostinger VPS, Strato, and IONOS servers using Nginx reverse proxies, PM2 or Docker Compose, automated SSL, and GitHub CI/CD." },
+      { q: "Do we keep ownership of our hosting and domain accounts?", a: "Always. Everything is provisioned inside your own Vercel, Render, Hostinger, Strato, IONOS, or cloud accounts so you never face agency lock-in." },
+      { q: "Can you migrate an existing app from Vercel/Render to a VPS (or vice versa)?", a: "Yes. We handle zero-downtime migrations between managed cloud platforms and VPS providers, including databases, environment variables, DNS cutover, and SSL." },
+    ],
+  },
 ];
 
 export function getServiceBySlug(slug) {

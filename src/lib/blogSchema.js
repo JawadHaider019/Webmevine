@@ -8,7 +8,7 @@ export const DEFAULT_AUTHOR = {
   author: 'Muhammad Ahmad',
   authorRole: 'Founder & CEO, WebMavien',
   authorBio:
-    'Muhammad Ahmad is the founder of WebMavien, a web and SaaS development agency. He has 8+ years of experience building React, Next.js and Bubble.io products and has delivered 100+ websites, MVPs and platforms for founders in the UK, USA and UAE.',
+    'Muhammad Ahmad is the founder of WebMavien, a web and SaaS development agency. Building React, Next.js and Bubble.io products since 2020, he has delivered 100+ websites, MVPs and platforms for founders in the UK, USA, Germany and UAE.',
 };
 
 /** Categories offered in the editor. Free text is still allowed. */

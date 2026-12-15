@@ -3,6 +3,7 @@
 export const serviceNav = [
   { slug: "react-nextjs-development", name: "React & Next.js Development", category: "Development" },
   { slug: "bubble-io-development", name: "Bubble.io Development", category: "Development" },
+  { slug: "cloud-vps-deployment", name: "Cloud & VPS Deployment", category: "Development" },
   { slug: "mvp-development", name: "MVP Development", category: "Startups & AI" },
   { slug: "ai-saas-development", name: "AI SaaS Development", category: "Startups & AI" },
   { slug: "nextjs-ecommerce-development", name: "Next.js E-Commerce", category: "E-Commerce & Marketplaces" },

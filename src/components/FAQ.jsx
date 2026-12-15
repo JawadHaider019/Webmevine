@@ -45,6 +45,11 @@ const DEFAULT_FAQ_ITEMS = [
     id: 8,
     question: "Is WebMavien a good fit for small businesses?",
     answer: "We work with serious small businesses, SaaS founders, and e-commerce brands focused on long-term growth. If you're looking for the cheapest option, we’re not the right fit. If you're building for scale, we are."
+  },
+  {
+    id: 9,
+    question: "Which hosting and deployment platforms do you support (VPS & non-VPS)?",
+    answer: "We deploy to both managed cloud platforms (Vercel, Render, Cloudflare, Netlify) and VPS/dedicated servers (Hostinger, Strato, IONOS, Hetzner, DigitalOcean, AWS). We configure domains, SSL, Nginx/Docker, CI/CD, and databases directly inside your own accounts so you keep full ownership."
   }
 ];
 

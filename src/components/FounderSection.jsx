@@ -143,7 +143,7 @@ const FounderSection = () => {
               className="space-y-4 text-white/80 leading-relaxed text-sm sm:text-base lg:text-lg text-center lg:text-left font-['Manrope']"
             >
               <p>
-                I’m a specialist web designer and developer with 8+ years of experience creating high-performance websites and custom web applications for startups, businesses, and ambitious founders. With 100+ projects successfully delivered, I combine React JS development, Bubble.io SaaS builds, and AI-powered integrations to craft websites that are not only visually appealing but also conversion-focused and scalable. </p>
+                I’m a specialist web designer and developer, building high-performance websites and custom web applications since 2020 for startups, businesses, and ambitious founders. With 100+ projects successfully delivered, I combine React JS development, Bubble.io SaaS builds, and AI-powered integrations to craft websites that are not only visually appealing but also conversion-focused and scalable. </p>
 
               <p>
                 At WebMavien, we don’t just write code we engineer digital assets that drive growth. From custom website development to fast MVP launches, every project is built with speed, quality, and ROI in mind.

@@ -14,7 +14,7 @@ import {
   FiArrowRight,
 
 } from "react-icons/fi";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp, FaTiktok } from "react-icons/fa";
 
 export default function Footer() {
   const pathname = usePathname();
@@ -521,6 +521,7 @@ export default function Footer() {
                     {[
                       { icon: FiLinkedin, href: 'https://www.linkedin.com/company/web-mavien', label: 'LinkedIn' },
                       { icon: FiInstagram, href: 'https://www.instagram.com/webmavien', label: 'Instagram' },
+                      { icon: FaTiktok, href: 'https://www.tiktok.com/@webmavien', label: 'TikTok' },
                       { icon: FaWhatsapp, href: '#', label: 'WhatsApp', onClick: handleWhatsAppClick },
                     ].map((social, i) => (
                       <motion.a

@@ -73,6 +73,15 @@ const SERVICES = [
     ]
   },
   {
+    title: "Cloud, VPS & Managed Deployment",
+    page: "cloud-vps-deployment",
+    description: [
+      "Production deployment on both managed cloud platforms (Vercel, Render, Cloudflare) and VPS servers (Hostinger, Strato, IONOS, Hetzner, AWS).",
+      "Full setup including Docker, Nginx, PM2, SSL certificates, DNS, environment secrets, and automated CI/CD pipelines.",
+      "Deployed directly to your own hosting accounts so you retain 100% infrastructure ownership with zero vendor lock-in."
+    ]
+  },
+  {
     title: "Maintenance & Support",
     description: [
       "We don't disappear after launch. Get 30 days of free support included.",
