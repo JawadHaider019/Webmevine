@@ -588,5 +588,75 @@ export const caseStudies = [
     "role": "Bubble Developer, No-Code FinTech Specialist",
     "service": "Crowdfunding Platform Development, Wallet API Integration",
     "industry": "Nonprofit, FinTech & Crowdfunding"
+  },
+  {
+    "id": 9,
+    "slug": "dog-camper",
+    "category": "Travel, Rental & Custom CMS",
+    "stackGroup": "React & Full-Stack",
+    "title": "Dog-Camper",
+    "seoTitle": "Dog-Camper: Dog-Friendly Camper Rental Platform | WebMavien",
+    "metaDescription": "How WebMavien redesigned and engineered dog-camper.de on Next.js 15, Express, and PostgreSQL with a German CMS, live availability calendar, and Ratgeber hub.",
+    "keywords": [
+      "camper rental website development",
+      "Next.js PostgreSQL booking platform",
+      "custom German CMS development",
+      "dog-friendly motorhome rental Germany",
+      "WebMavien case study"
+    ],
+    "timeline": "21 Days",
+    "shortDescription": "A full-stack redesign of Germany's dog-friendly motorhome rental platform (dog-camper.de) with Next.js 15, PostgreSQL, live availability calendar, and a German CMS.",
+    "fullDescription": "Dog-Camper (dog-camper.de, operated by DS-Caravaning GmbH in Niederkrüchten, NRW) is Germany's specialist motorhome and campervan rental brand where dogs travel free with zero pet surcharges. WebMavien redesigned and engineered the platform from the ground up as a split Next.js 15 App Router frontend and Express + PostgreSQL backend — featuring dedicated fleet showcase pages, four-season transparent pricing, an interactive availability calendar, a German Ratgeber content hub, and a role-based /admin CMS.",
+    "challenge": "Dog-Camper's legacy WordPress site struggled with slow page loads, rigid fleet and seasonal pricing updates, and fragmented content management. The team needed a fast, modern German-language platform where staff could update vehicles, seasonal rates, availability, and Ratgeber articles directly in-house — with automatic WebP image optimization, strong local NRW/Düsseldorf SEO, and zero third-party plugin bloat.",
+    "solution": "We architected a decoupled full-stack system: a Next.js 15 + React 19 + Tailwind CSS v4 frontend paired with an Express.js and PostgreSQL API. Every page (Startseite, Preise, Fahrzeugvorstellung, Verfügbarkeitskalender) is editable from a visual German /admin CMS with role-based access (full admin vs. Ratgeber-only editor), content versioning and audit logs, a Ratgeber studio with live Google SERP & Schema.org SEO previews, and a Multer + Sharp media pipeline that converts uploaded photos into optimized WebP assets.",
+    "achievement": "We shipped a complete full-stack rebuild of dog-camper.de — 5-vehicle fleet showcase, 4-season pricing engine, live availability calendar, Ratgeber SEO hub, and custom German CMS — backed by PostgreSQL and automated WebP media compression.",
+    "stats": [
+      {
+        "label": "Fleet Vehicles",
+        "value": "5"
+      },
+      {
+        "label": "Pet Surcharge",
+        "value": "0 €"
+      }
+    ],
+    "founder": {
+      "name": "Detlef Scheer",
+      "title": "Founder & Managing Director, DS-Caravaning GmbH (Dog-Camper)"
+    },
+    "images": {
+      "main": "/casestudy/dog-camper-1.jpg",
+      "gallery": [
+        "/casestudy/dog-camper-2.jpg",
+        "/casestudy/dog-camper-3.png",
+        "/casestudy/dog-camper-4.png"
+      ]
+    },
+    "number": "09",
+    "gradient": "from-gray-50 to-white",
+    "technologies": [
+      "Next.js 15 (App Router)",
+      "React 19",
+      "Tailwind CSS v4",
+      "Express.js",
+      "PostgreSQL",
+      "Sharp (WebP Compression)",
+      "Motion & Lenis"
+    ],
+    "features": [
+      "Dedicated Fleet Showcase (/fahrzeugvorstellung) – Detailed motorhome and 4x4 camper profiles highlighting dog-friendly equipment, floor plans, and 250 km/day included.",
+      "4-Season Transparent Pricing (/preise) – Fixed-rate seasonal tabs (Frühjahr, Sommer, Herbst, Winter), deposits, protection packages, and 0 € pet fee messaging.",
+      "Live Availability Calendar (/verfuegbarkeitskalender) – Interactive date and vehicle availability view connected to the inquiry workflow.",
+      "German Ratgeber Blog Hub (/ratgeber) – SEO-structured Markdown articles on camping with dogs, managed with dedicated editor permissions.",
+      "Role-Based German /admin CMS – Separate full-admin and Ratgeber-only editor roles with Express session authentication and instant live updates.",
+      "Automated WebP Media Pipeline – Multer + Sharp server-side image compression for fast mobile loading across fleet and blog photography.",
+      "Local & Technical SEO Architecture – German-first metadata, canonical URLs, Impressum/Datenschutz compliance, and instant site-wide search."
+    ],
+    "mission": "Dog-Camper's mission is to make motorhome holidays with dogs effortless and transparent — one clear price, zero pet surcharges, and fully equipped vehicles built around travelling with four-legged companions.",
+    "impact": "The custom Next.js 15 and PostgreSQL platform replaced legacy WordPress bottlenecks with instant CMS publishing, fast WebP-optimized fleet pages, and a streamlined inquiry experience for dog owners across the Lower Rhine, Düsseldorf, and NRW.",
+    "date": "2026",
+    "role": "Full-Stack Engineering, UI/UX Redesign, Custom CMS & SEO",
+    "service": "Full-Stack Web Development, Custom CMS, Technical SEO",
+    "industry": "Travel, Motorhome Rental & Tourism"
   }
 ];
