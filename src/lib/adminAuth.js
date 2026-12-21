@@ -6,7 +6,7 @@
 // runs in middleware (Edge runtime) and in route handlers (Node runtime).
 
 export const SESSION_COOKIE = 'wm_admin_session';
-export const SESSION_MAX_AGE = 60 * 60 * 12; // 12 hours
+export const SESSION_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 const encoder = new TextEncoder();
 

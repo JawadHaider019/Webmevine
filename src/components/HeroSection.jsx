@@ -9,7 +9,7 @@ export default function HeroSection({
   // Content Props
   heading = "Who we are",
   headingAccent = "",
-  // Optional keyword line rendered inside the <h1> above the display heading (for SEO)
+  // Optional eyebrow label rendered above the <h1>
   kicker = "",
   subheading = "We're a leader in No Code digital transformation",
   ctaText = "Book a Free Call",
@@ -99,16 +99,21 @@ export default function HeroSection({
           animate="visible"
           className="max-w-4xl mx-auto"
         >
+          {/* Eyebrow Kicker (outside H1 so H1 stays clean for SEO) */}
+          {kicker && (
+            <motion.p
+              variants={itemVariants}
+              className="font-['Manrope'] text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-white/70 mb-5"
+            >
+              {kicker}
+            </motion.p>
+          )}
+
           {/* Heading */}
           <motion.h1
             variants={itemVariants}
             className={`font-['Marcellus'] text-5xl md:text-6xl lg:text-7xl ${textColor} mb-6`}
           >
-            {kicker && (
-              <span className="block font-['Manrope'] text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-white/70 mb-5">
-                {kicker}
-              </span>
-            )}
             {heading} {headingAccent && (
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-100 via-red-200 to-red-400">
                 {headingAccent}
