@@ -127,7 +127,7 @@ export default function Hero() {
                 className="absolute inset-0 -z-10 bg-white"
                 style={{ transform: "skewX(-12deg)" }}
               />
-            </span>
+            </span>{" "}
             <br />
             <span className="text-red-600 relative inline-block px-2 sm:px-3.5 lg:px-4 mt-2">
               Money Back
