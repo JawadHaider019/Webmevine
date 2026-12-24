@@ -1,4 +1,6 @@
 
+import { getHreflangAlternates } from '@/lib/i18nRoutes';
+
 const SITE_URL = 'https://webmavien.com';
 
 export const metadata = {
@@ -15,6 +17,7 @@ export const metadata = {
   ],
   alternates: {
     canonical: `${SITE_URL}/casestudies`,
+    languages: getHreflangAlternates('/casestudies'),
   },
   openGraph: {
     title: 'Case Studies & Client Launch Stories | WebMavien',

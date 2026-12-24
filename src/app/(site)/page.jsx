@@ -8,6 +8,15 @@ import Testimonials from "@/components/Testimonials";
 import LatestGuides from "@/components/LatestGuides";
 import FAQ from "@/components/FAQ";
 
+import { getHreflangAlternates } from "@/lib/i18nRoutes";
+
+export const metadata = {
+  alternates: {
+    canonical: "https://webmavien.com",
+    languages: getHreflangAlternates("/"),
+  },
+};
+
 export default function Home() {
   return (
     <>

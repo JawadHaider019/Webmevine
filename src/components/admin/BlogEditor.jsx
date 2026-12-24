@@ -86,6 +86,8 @@ function emptyForm() {
     authorBio: DEFAULT_AUTHOR.authorBio,
     readTime: '',
     chatGptLink: '',
+    language: 'en',
+    alternateSlug: '',
     status: 'draft',
     createdAt: '',
   };
@@ -124,6 +126,8 @@ function formFromPost(post) {
     authorBio: post.authorBio || DEFAULT_AUTHOR.authorBio,
     readTime: post.readTime || '',
     chatGptLink: post.chatGptLink || '',
+    language: post.language === 'de' ? 'de' : 'en',
+    alternateSlug: post.alternateSlug || '',
     status: post.status || 'published',
     createdAt: post.createdAt || '',
   };
@@ -300,7 +304,9 @@ export default function BlogEditor({ post = null }) {
           <p className="mt-1 text-xs text-neutral-500">
             {wordCount.toLocaleString('en-GB')} words · about {form.readTime || autoReadTime} min
             read
-            {form.slug ? ` · /blog/${form.slug}` : ''}
+            {form.slug
+              ? ` · ${form.language === 'de' ? '/de/blog/' : '/blog/'}${form.slug}`
+              : ''}
           </p>
         </div>
 
@@ -384,7 +390,9 @@ export default function BlogEditor({ post = null }) {
         />
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Link2 className="h-3.5 w-3.5 text-neutral-400" />
-          <span className="text-xs text-neutral-500">/blog/</span>
+          <span className="text-xs text-neutral-500">
+            {form.language === 'de' ? '/de/blog/' : '/blog/'}
+          </span>
           <input
             value={form.slug}
             onChange={(e) => {
@@ -400,6 +408,38 @@ export default function BlogEditor({ post = null }) {
               Renaming the slug changes the article&apos;s URL
             </span>
           ) : null}
+        </div>
+
+        <div className="mt-4 grid gap-4 border-t border-neutral-100 pt-4 sm:grid-cols-2">
+          <div>
+            <label className="block text-xs font-medium text-neutral-700" htmlFor="post-language">
+              Language
+            </label>
+            <select
+              id="post-language"
+              value={form.language}
+              onChange={(e) => setField('language', e.target.value === 'de' ? 'de' : 'en')}
+              className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-sm outline-none transition focus:border-neutral-400 focus:bg-white"
+            >
+              <option value="en">English (/blog/...)</option>
+              <option value="de">German (/de/blog/...)</option>
+            </select>
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-neutral-700" htmlFor="post-alternate-slug">
+              Linked {form.language === 'de' ? 'English' : 'German'} article slug (optional, for hreflang)
+            </label>
+            <input
+              id="post-alternate-slug"
+              value={form.alternateSlug}
+              onChange={(e) => setField('alternateSlug', e.target.value)}
+              onBlur={(e) =>
+                setField('alternateSlug', e.target.value ? slugify(e.target.value) : '')
+              }
+              placeholder={form.language === 'de' ? 'english-article-slug' : 'german-article-slug'}
+              className="mt-1.5 w-full rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 font-mono text-xs outline-none transition focus:border-neutral-400 focus:bg-white"
+            />
+          </div>
         </div>
       </div>
 

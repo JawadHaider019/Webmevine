@@ -15,35 +15,48 @@ import {
 
 } from "react-icons/fi";
 import { FaWhatsapp, FaTiktok } from "react-icons/fa";
+import { useCookieConsent } from "@/components/CookieConsentProvider";
 
 export default function Footer() {
-  const pathname = usePathname();
+  const pathname = usePathname() || '';
   const router = useRouter();
+  const { openSettings } = useCookieConsent();
+  const isGerman = pathname === '/de' || pathname.startsWith('/de/');
   const currentYear = new Date().getFullYear();
   // Decorative orbs animate only while visible (saves main-thread work off-screen)
   const orbsRef = useRef(null);
   const orbsInView = useInView(orbsRef);
 
-  const footerLinks = {
-    product: serviceNav.map((s) => ({ name: s.name, href: `/services/${s.slug}` })),
-    company: [
-      { name: "About", href: "/about" },
-      { name: "Services", href: "/services" },
-      { name: "Case Studies", href: "/casestudies" },
-      { name: "Process", href: "/process" },
-      { name: "Contact", href: "/contact" },
-      { name: "Blogs", href: "/blog" }
-    ],
-    legal: [
-      { name: "Privacy", href: "/" },
-      { name: "Terms", href: "/" },
-      { name: "Cookies", href: "/" }
-    ]
-  };
+  const footerLinks = isGerman
+    ? {
+        product: [
+          { name: "Individuelle Software", href: "/de/individuelle-softwareentwicklung" },
+          { name: "Ratgeber", href: "/de/blog" },
+        ],
+        company: [
+          { name: "Startseite", href: "/de" },
+          { name: "Individuelle Software", href: "/de/individuelle-softwareentwicklung" },
+          { name: "Ratgeber", href: "/de/blog" },
+          { name: "Kontakt", href: "/de/kontakt" },
+        ],
+      }
+    : {
+        product: serviceNav.map((s) => ({ name: s.name, href: `/services/${s.slug}` })),
+        company: [
+          { name: "About", href: "/about" },
+          { name: "Services", href: "/services" },
+          { name: "Case Studies", href: "/casestudies" },
+          { name: "Process", href: "/process" },
+          { name: "Contact", href: "/contact" },
+          { name: "Blogs", href: "/blog" }
+        ],
+      };
 
   // WhatsApp configuration
   const whatsappNumber = "+15203672261";
-  const whatsappMessage = "Hi! I'm interested in discussing a project with WebMavien.";
+  const whatsappMessage = isGerman
+    ? "Hallo! Ich möchte gerne ein Projekt mit WebMavien besprechen."
+    : "Hi! I'm interested in discussing a project with WebMavien.";
 
   const handleWhatsAppClick = (e) => {
     e.preventDefault();
@@ -387,7 +400,7 @@ export default function Footer() {
                 transition={{ type: "spring", stiffness: 300 }}
                 className="mb-2"
               >
-                <Link href="/" className="inline-block" onClick={(e) => handleNavigation(e, '/')}>
+                <Link href={isGerman ? '/de' : '/'} className="inline-block" onClick={(e) => handleNavigation(e, isGerman ? '/de' : '/')}>
                   <Image
                     src="/logo.png"
                     alt="WebMavien Logo"
@@ -402,8 +415,9 @@ export default function Footer() {
                 variants={itemVariants}
                 className="font-['Manrope'] text-gray-600 text-sm leading-relaxed mb-2"
               >
-                Your rapid launch partner, built for founders.
-                We turn ideas into production-ready apps in weeks, not months.
+                {isGerman
+                  ? 'Individuelle Web-Apps und Software zum Festpreis.'
+                  : 'Your rapid launch partner, built for founders. We turn ideas into production-ready apps in weeks, not months.'}
               </motion.p>
 
               {/* Contact Info */}
@@ -430,7 +444,7 @@ export default function Footer() {
                     <FiPhone className="text-white text-sm transition-all duration-300" />
                   </div>
                   <div>
-                    <p className="text-gray-500 text-xs">Call us</p>
+                    <p className="text-gray-500 text-xs">{isGerman ? 'Anrufen' : 'Call us'}</p>
                     <p className="text-gray-900 font-medium text-sm hover:text-red-600 transition-colors">+1 (520) 367-2261</p>
                   </div>
                 </motion.div>
@@ -446,7 +460,7 @@ export default function Footer() {
                 {/* Product */}
                 <div className="pl-5 md:border-r md:border-gray-200 md:pr-6 pb-6 md:pb-0 border-b border-gray-200 md:border-b-0">
                   <h3 className="font-['Marcellus'] text-gray-900 text-lg font-bold mb-6 pb-2 inline-block border-b-2 border-red-600">
-                    Services
+                    {isGerman ? 'Leistungen' : 'Services'}
                   </h3>
                   <ul className="space-y-3 ">
                     {footerLinks.product.map((link, i) => (
@@ -484,7 +498,7 @@ export default function Footer() {
                 {/* Company */}
                 <div className="md:border-r pl-5 md:border-gray-200 md:pr-6 pb-6 md:pb-0 border-b border-gray-200 md:border-b-0">
                   <h3 className="font-['Marcellus'] text-gray-900 text-lg font-bold mb-6 pb-2 inline-block border-b-2 border-red-600">
-                    Company
+                    {isGerman ? 'Unternehmen' : 'Company'}
                   </h3>
                   <ul className="space-y-3">
                     {footerLinks.company.map((link, i) => (
@@ -512,7 +526,7 @@ export default function Footer() {
                 {/* Connect */}
                 <div className="pl-5">
                   <h3 className="font-['Marcellus']  text-gray-900 text-lg font-bold mb-6 pb-2 inline-block border-b-2 border-red-600">
-                    Connect
+                    {isGerman ? 'Kontakt' : 'Connect'}
                   </h3>
                   <motion.div
                     variants={containerVariants}
@@ -618,16 +632,49 @@ export default function Footer() {
             variants={itemVariants}
             className="pt-6 mt-6 border-t border-gray-200"
           >
-            <div className="flex flex-col md:flex-row justify-center items-center gap-4">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-4">
               {/* Copyright */}
               <motion.p
                 whileHover={{ scale: 1.02 }}
                 className="font-['Manrope'] text-xs text-gray-400 order-2 md:order-1"
               >
-                © {currentYear} WebMavien LLC. All rights reserved.
+                © {currentYear} WebMavien LLC. {isGerman ? 'Alle Rechte vorbehalten.' : 'All rights reserved.'}
               </motion.p>
 
+              {/* Legal & Cookie Links */}
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 order-1 md:order-2">
+                {isGerman ? (
+                  <>
+                    <Link
+                      href="/de/impressum"
+                      className="font-['Manrope'] text-xs text-gray-500 hover:text-red-600 underline underline-offset-4 transition-colors"
+                    >
+                      Impressum
+                    </Link>
+                    <Link
+                      href="/de/datenschutz"
+                      className="font-['Manrope'] text-xs text-gray-500 hover:text-red-600 underline underline-offset-4 transition-colors"
+                    >
+                      Datenschutz
+                    </Link>
+                  </>
+                ) : (
+                  <Link
+                    href="/privacy-policy"
+                    className="font-['Manrope'] text-xs text-gray-500 hover:text-red-600 underline underline-offset-4 transition-colors"
+                  >
+                    Privacy Policy
+                  </Link>
+                )}
 
+                <button
+                  type="button"
+                  onClick={openSettings}
+                  className="font-['Manrope'] text-xs text-gray-500 hover:text-red-600 underline underline-offset-4 transition-colors cursor-pointer"
+                >
+                  {isGerman ? 'Cookie-Einstellungen' : 'Cookie settings'}
+                </button>
+              </div>
             </div>
           </motion.div>
         </motion.div>

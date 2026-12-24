@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { getAllBlogs } from '@/lib/blogs';
+import { BILINGUAL_ROUTES, GERMAN_LIVE } from '@/lib/i18nRoutes';
 import { caseStudies } from '@/data/caseStudies';
 import { services } from '@/data/services';
 
@@ -25,7 +26,8 @@ function slugifyCategory(cat = '') {
 }
 
 export default async function sitemap() {
-  const blogs = await getAllBlogs();
+  const blogs = await getAllBlogs('en');
+  const germanBlogs = await getAllBlogs('de');
   const latestBlogDate = blogs[0]?.updatedAt || blogs[0]?.createdAt || getFileLastMod('src/data/blogs.json');
 
   const staticRoutes = [
@@ -118,5 +120,29 @@ export default async function sitemap() {
     priority: 0.9,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...caseStudyRoutes, ...categoryRoutes, ...blogRoutes];
+  const germanRoutes = GERMAN_LIVE
+    ? BILINGUAL_ROUTES.map((r) => ({
+        url: `${SITE_URL}${r.de}`,
+        lastModified: new Date().toISOString(),
+        changeFrequency: 'weekly',
+        priority: r.de === '/de' ? 0.9 : 0.8,
+      }))
+    : [];
+
+  const germanBlogRoutes = germanBlogs.map((post) => ({
+    url: `${SITE_URL}/de/blog/${post.slug}`,
+    lastModified: post.updatedAt || post.createdAt || new Date().toISOString(),
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...germanRoutes,
+    ...serviceRoutes,
+    ...caseStudyRoutes,
+    ...categoryRoutes,
+    ...blogRoutes,
+    ...germanBlogRoutes,
+  ];
 }

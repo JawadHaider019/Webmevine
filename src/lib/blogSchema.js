@@ -75,6 +75,8 @@ export function normalizeBlog(post) {
     readTime,
     read_time: `${readTime} Min. Read`,
     chatGptLink: str(post?.chatGptLink),
+    language: post?.language === 'de' ? 'de' : 'en',
+    alternateSlug: str(post?.alternateSlug) ? slugify(str(post?.alternateSlug)) : '',
     status: post?.status === 'draft' ? 'draft' : 'published',
     createdAt,
     updatedAt: toIso(post?.updatedAt) || createdAt,

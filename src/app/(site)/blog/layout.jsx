@@ -1,3 +1,5 @@
+import { getHreflangAlternates } from '@/lib/i18nRoutes';
+
 const SITE_URL = 'https://webmavien.com';
 
 export const metadata = {
@@ -16,6 +18,7 @@ export const metadata = {
   ],
   alternates: {
     canonical: `${SITE_URL}/blog`,
+    languages: getHreflangAlternates('/blog'),
   },
   openGraph: {
     title: 'Guides for Building Web, SaaS & AI Products | WebMavien',

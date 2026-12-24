@@ -111,5 +111,8 @@ export async function refreshBlogCaches(...slugs) {
   // rendered on the first request rather than on the second.
   for (const slug of new Set(slugs.filter(Boolean))) {
     revalidatePath(`/blog/${slug}`);
+    revalidatePath(`/de/blog/${slug}`);
   }
+  revalidatePath('/blog');
+  revalidatePath('/de/blog');
 }

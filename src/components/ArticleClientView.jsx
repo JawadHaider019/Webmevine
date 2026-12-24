@@ -30,7 +30,10 @@ export default function ArticleClientView({
   initialPost = null,
   initialParsed = null,
   initialRelated = [],
+  lang = 'en',
 }) {
+  const isDe = lang === 'de' || initialPost?.language === 'de';
+  const blogBase = isDe ? '/de/blog' : '/blog';
   // Post data is pre-rendered from src/data/blogs.json at build time.
   const post = initialPost;
   const relatedPosts = initialRelated;
@@ -68,13 +71,24 @@ export default function ArticleClientView({
 
   const sidebarCta = useMemo(() => {
     const c = cmsSections?.cta || DEFAULT_CTA;
+    const isDefaultCta =
+      !c.heading || c.heading === DEFAULT_CTA.heading;
+    if (isDe && isDefaultCta) {
+      return {
+        heading: 'Bereit, Ihr digitales Produkt zu skalieren?',
+        description:
+          'Buchen Sie ein kostenloses 30-minütiges Strategie- & Architekturgespräch mit WebMavien — für Ihren konkreten Fahrplan.',
+        buttonText: 'Kostenloses Erstgespräch buchen',
+        buttonLink: '/de/kontakt',
+      };
+    }
     return {
       heading: c.heading || DEFAULT_CTA.heading,
       description: c.description || DEFAULT_CTA.description,
       buttonText: c.buttonText || DEFAULT_CTA.buttonText,
       buttonLink: c.buttonLink || DEFAULT_CTA.buttonLink,
     };
-  }, [cmsSections]);
+  }, [cmsSections, isDe]);
 
   // Real-time Scrollspy for Table of Contents (60fps rAF throttled + programmatic scroll lock)
   useEffect(() => {
@@ -227,7 +241,7 @@ export default function ArticleClientView({
   }
 
   const publishedDate = post.createdAt
-    ? new Date(post.createdAt).toLocaleDateString('en-US', {
+    ? new Date(post.createdAt).toLocaleDateString(isDe ? 'de-DE' : 'en-US', {
         day: '2-digit',
         month: 'long',
         year: 'numeric',
@@ -236,7 +250,7 @@ export default function ArticleClientView({
     : '';
 
   const updatedDate = post.updatedAt
-    ? new Date(post.updatedAt).toLocaleDateString('en-US', {
+    ? new Date(post.updatedAt).toLocaleDateString(isDe ? 'de-DE' : 'en-US', {
         day: '2-digit',
         month: 'long',
         year: 'numeric',
@@ -307,12 +321,12 @@ export default function ArticleClientView({
             aria-label="Breadcrumb"
             className="flex items-center flex-wrap gap-1.5 text-xs text-zinc-500"
           >
-            <Link href="/" className="hover:text-red-600 transition-colors font-medium">
-              Home
+            <Link href={isDe ? '/de' : '/'} className="hover:text-red-600 transition-colors font-medium">
+              {isDe ? 'Startseite' : 'Home'}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
-            <Link href="/blog" className="hover:text-red-600 transition-colors font-medium">
-              Blog
+            <Link href={blogBase} className="hover:text-red-600 transition-colors font-medium">
+              {isDe ? 'Ratgeber' : 'Blog'}
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
             <span className="text-zinc-900 font-semibold truncate max-w-[240px] sm:max-w-[360px]">
@@ -401,10 +415,11 @@ export default function ArticleClientView({
                   </div>
                   <div>
                     <h2 className="font-['Marcellus'] font-bold text-zinc-950 text-base leading-none">
-                      Table of Contents
+                      {isDe ? 'Inhaltsverzeichnis' : 'Table of Contents'}
                     </h2>
                     <p className="text-[11px] text-zinc-400 mt-0.5">
-                      {parsed.tocItems.length} sections in this article
+                      {parsed.tocItems.length}{' '}
+                      {isDe ? 'Abschnitte in diesem Artikel' : 'sections in this article'}
                     </p>
                   </div>
                 </div>
@@ -554,10 +569,10 @@ export default function ArticleClientView({
                     </span>
                     <div>
                       <span className="text-[11px] font-bold uppercase tracking-widest text-red-600">
-                        FAQ & Answers
+                        {isDe ? 'FAQ & Antworten' : 'FAQ & Answers'}
                       </span>
                       <h2 className="font-['Marcellus'] text-2xl sm:text-3xl font-bold text-zinc-950 m-0">
-                        Frequently Asked Questions
+                        {isDe ? 'Häufig gestellte Fragen' : 'Frequently Asked Questions'}
                       </h2>
                     </div>
                   </div>
@@ -627,7 +642,8 @@ export default function ArticleClientView({
                         </Link>
                       </h3>
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 text-[10px] font-bold uppercase tracking-wider border border-red-200">
-                        <CheckCircle2 className="w-3 h-3" /> Verified Author
+                        <CheckCircle2 className="w-3 h-3" />{' '}
+                        {isDe ? 'Verifizierter Autor' : 'Verified Author'}
                       </span>
                     </div>
                     <p className="text-xs font-semibold text-zinc-500 mt-0.5">
@@ -643,7 +659,7 @@ export default function ArticleClientView({
                 {/* Helpful Feedback Widget */}
                 <div className="flex flex-col items-start sm:items-end gap-2 shrink-0 border-t sm:border-t-0 pt-3 sm:pt-0 border-zinc-200/60 w-full sm:w-auto">
                   <span className="text-[11px] font-semibold text-zinc-500">
-                    Was this article helpful?
+                    {isDe ? 'War dieser Artikel hilfreich?' : 'Was this article helpful?'}
                   </span>
                   <div className="flex items-center gap-2">
                     <button
@@ -752,17 +768,17 @@ export default function ArticleClientView({
           <div className="flex items-end justify-between mb-8">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-red-600 block mb-1.5">
-                Continue Reading
+                {isDe ? 'Weiterlesen' : 'Continue Reading'}
               </span>
               <h2 className="font-['Marcellus'] text-2xl sm:text-3xl font-bold text-zinc-950">
-                Related Engineering & AI Insights
+                {isDe ? 'Ähnliche Artikel & Leitfäden' : 'Related Engineering & AI Insights'}
               </h2>
             </div>
             <Link
-              href="/blog"
+              href={blogBase}
               className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-red-600 hover:gap-2.5 transition-all"
             >
-              All Articles <ArrowRight className="w-4 h-4" />
+              {isDe ? 'Alle Artikel' : 'All Articles'} <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
@@ -770,7 +786,7 @@ export default function ArticleClientView({
             {relatedPosts.map((rel) => (
               <Link
                 key={rel.slug || rel.id}
-                href={`/blog/${rel.slug}`}
+                href={`${blogBase}/${rel.slug}`}
                 className="group bg-white rounded-2xl overflow-hidden border border-zinc-200/90 shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
               >
                 <div className="relative h-48 overflow-hidden bg-zinc-100">

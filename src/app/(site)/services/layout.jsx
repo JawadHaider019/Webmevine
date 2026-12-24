@@ -1,3 +1,5 @@
+import { getHreflangAlternates } from '@/lib/i18nRoutes';
+
 const SITE_URL = 'https://webmavien.com';
 
 export const metadata = {
@@ -14,6 +16,7 @@ export const metadata = {
   ],
   alternates: {
     canonical: `${SITE_URL}/services`,
+    languages: getHreflangAlternates('/services'),
   },
   openGraph: {
     title: 'Web, SaaS, AI & Bubble.io Development Services',

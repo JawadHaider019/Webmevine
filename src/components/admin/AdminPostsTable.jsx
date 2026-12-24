@@ -254,6 +254,15 @@ export default function AdminPostsTable({ initialPosts = [] }) {
 
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+                      post.language === 'de'
+                        ? 'bg-red-100 text-red-700'
+                        : 'bg-neutral-100 text-neutral-700'
+                    }`}
+                  >
+                    {post.language === 'de' ? 'DE' : 'EN'}
+                  </span>
                   {post.status === 'draft' ? (
                     <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-amber-800">
                       Draft
@@ -265,7 +274,7 @@ export default function AdminPostsTable({ initialPosts = [] }) {
                   <h3 className="truncate text-sm font-semibold text-neutral-900">{post.title}</h3>
                 </div>
                 <p className="mt-1 truncate text-xs text-neutral-500">
-                  /blog/{post.slug}
+                  {post.language === 'de' ? `/de/blog/${post.slug}` : `/blog/${post.slug}`}
                   {post.category ? ` · ${post.category}` : ''} · {formatDate(post.createdAt)} ·{' '}
                   {post.readTime} min
                 </p>
@@ -274,7 +283,7 @@ export default function AdminPostsTable({ initialPosts = [] }) {
               <div className="flex items-center gap-1.5">
                 {post.status !== 'draft' ? (
                   <Link
-                    href={`/blog/${post.slug}`}
+                    href={post.language === 'de' ? `/de/blog/${post.slug}` : `/blog/${post.slug}`}
                     target="_blank"
                     rel="noreferrer"
                     title="View live"

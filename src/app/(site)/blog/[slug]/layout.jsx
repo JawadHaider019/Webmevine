@@ -20,6 +20,16 @@ export async function generateMetadata({ params }) {
     stripMarkdown(post.metaDescription || post.excerpt) ||
     'In-depth engineering and AI strategy insights from WebMavien.';
   const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
+  const linkedGermanPost = post.alternateSlug
+    ? await getBlogBySlug(post.alternateSlug, 'de')
+    : null;
+  const languages = linkedGermanPost
+    ? {
+        en: canonicalUrl,
+        de: `${SITE_URL}/de/blog/${linkedGermanPost.slug}`,
+        'x-default': canonicalUrl,
+      }
+    : undefined;
   const ogImage =
     post.imageUrl ||
     'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&auto=format&fit=crop&q=80';
@@ -42,6 +52,7 @@ export async function generateMetadata({ params }) {
     category: post.category || 'Engineering & AI',
     alternates: {
       canonical: canonicalUrl,
+      ...(languages ? { languages } : {}),
     },
     openGraph: {
       title: metaTitle,
@@ -81,6 +92,16 @@ export default async function BlogArticleLayout({ children, params }) {
 
   if (post) {
     const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
+  const linkedGermanPost = post.alternateSlug
+    ? await getBlogBySlug(post.alternateSlug, 'de')
+    : null;
+  const languages = linkedGermanPost
+    ? {
+        en: canonicalUrl,
+        de: `${SITE_URL}/de/blog/${linkedGermanPost.slug}`,
+        'x-default': canonicalUrl,
+      }
+    : undefined;
     const parsed = parseArticleMarkdown(post.content || '');
     const wordCount = (post.content || '')
       .replace(/:::\w+/g, '')

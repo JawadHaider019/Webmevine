@@ -45,30 +45,39 @@ const getCachedBlogs = unstable_cache(loadPublishedBlogs, ['published-blogs'], {
   revalidate: 3600,
 });
 
-/** All published posts, newest first. */
-export async function getAllBlogs() {
+/** All published posts across every language, newest first. */
+export async function getAllBlogsAnyLanguage() {
   return getCachedBlogs();
 }
 
+/** All published posts for a language ('en' by default), newest first. */
+export async function getAllBlogs(language = 'en') {
+  const posts = await getCachedBlogs();
+  const target = language === 'de' ? 'de' : 'en';
+  return posts.filter((p) => (p.language || 'en') === target);
+}
+
 /** Published posts without the article body: for listings. */
-export async function getBlogSummaries() {
-  const posts = await getAllBlogs();
+export async function getBlogSummaries(language = 'en') {
+  const posts = await getAllBlogs(language);
   return posts.map(({ content, ...summary }) => summary);
 }
 
-/** A single published post by slug, or null. */
-export async function getBlogBySlug(slug) {
+/** A single published post by slug (and language, defaulting to 'en'), or null. */
+export async function getBlogBySlug(slug, language = 'en') {
   if (!slug) return null;
   const decoded = decodeURIComponent(String(slug)).trim();
-  const posts = await getAllBlogs();
+  const posts = await getAllBlogs(language);
   return posts.find((p) => p.slug === decoded) || null;
 }
 
-/** Up to `limit` related posts: same category first, then newest. Bodies omitted. */
+/** Up to `limit` related posts in the same language: same category first, then newest. */
 export async function getRelatedBlogs(post, limit = 3) {
   if (!post) return [];
   const category = (post.category || '').toLowerCase();
-  const others = (await getBlogSummaries()).filter((p) => p.slug !== post.slug);
+  const others = (await getBlogSummaries(post.language || 'en')).filter(
+    (p) => p.slug !== post.slug
+  );
   const same = others.filter((p) => (p.category || '').toLowerCase() === category);
   const rest = others.filter((p) => (p.category || '').toLowerCase() !== category);
   return [...same, ...rest].slice(0, limit);

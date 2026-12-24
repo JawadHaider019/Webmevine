@@ -7,13 +7,17 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import GlowingButton from './GlowingButton';
 import { serviceNavGroups } from '@/data/serviceNav';
+import { getAlternatePath, isGermanPath } from '@/lib/i18nRoutes';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname() || '/';
+  const isGerman = isGermanPath(pathname);
+  const enHref = getAlternatePath(pathname, 'en');
+  const deHref = getAlternatePath(pathname, 'de');
   const currentYear = new Date().getFullYear();
 
   // Handle mount state to prevent hydration mismatch
@@ -55,15 +59,23 @@ export default function Navbar() {
     };
   }, [isOpen, mounted]);
 
-  const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/services", label: "Services" },
-    { href: "/casestudies", label: "Case Studies" },
-    { href: "/process", label: "Process" },
-    { href: "/blog", label: "Blog" },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
-  ];
+  const navLinks = isGerman
+    ? [
+        { href: "/de/individuelle-softwareentwicklung", label: "Leistungen" },
+        { href: "/de/projekte", label: "Referenzen" },
+        { href: "/de/prozess", label: "Ablauf" },
+        { href: "/de/ueber-uns", label: "Über uns" },
+        { href: "/de/kontakt", label: "Kontakt" },
+      ]
+    : [
+        { href: "/", label: "Home" },
+        { href: "/services", label: "Services" },
+        { href: "/casestudies", label: "Case Studies" },
+        { href: "/process", label: "Process" },
+        { href: "/blog", label: "Blog" },
+        { href: "/about", label: "About" },
+        { href: "/contact", label: "Contact" },
+      ];
 
   // Animation variants for mobile nav items (right to left)
   const mobileNavItemVariants = {
@@ -114,7 +126,7 @@ export default function Navbar() {
               <div className="flex items-center justify-between h-15">
                 {/* Logo */}
                 <div>
-                  <Link href="/" className="flex items-center group/logo">
+                  <Link href={isGerman ? "/de" : "/"} className="flex items-center group/logo">
                     <div className="w-[80px] sm:w-[100px] md:w-[120px] lg:w-[140px]">
                       <Image
                         src="/logo.png"
@@ -230,11 +242,35 @@ export default function Navbar() {
                   })}
                 </div>
 
-                {/* Book Meeting - Desktop & Tablet (text) + Mobile (icon) */}
-                <div className="flex items-center gap-1">
+                {/* DE / EN Switch + Book Meeting */}
+                <div className="flex items-center gap-2">
+                  {/* Desktop DE / EN Switch */}
+                  <div
+                    className="hidden sm:inline-flex items-center rounded-full border border-gray-200 bg-gray-100 p-0.5 text-xs font-semibold"
+                    role="group"
+                    aria-label="Language switch"
+                  >
+                    <Link
+                      href={enHref}
+                      className={`rounded-full px-2.5 py-1 transition ${
+                        !isGerman ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      EN
+                    </Link>
+                    <Link
+                      href={deHref}
+                      className={`rounded-full px-2.5 py-1 transition ${
+                        isGerman ? 'bg-red-600 text-white' : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      DE
+                    </Link>
+                  </div>
+
                   {/* Desktop & Tablet: Text button */}
                   <Link
-                    href="/contact"
+                    href={isGerman ? "/de/kontakt" : "/contact"}
                     className="relative group/btn hidden sm:block"
                   >
                     <GlowingButton
@@ -242,15 +278,15 @@ export default function Navbar() {
                       variant="primary"
                       className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 text-base sm:text-lg"
                     >
-                      Book Free Call
+                      {isGerman ? "Projekt anfragen" : "Book Free Call"}
                     </GlowingButton>
                   </Link>
 
                   {/* Mobile: Icon button */}
                   <Link
-                    href="/contact"
+                    href={isGerman ? "/de/kontakt" : "/contact"}
                     className="relative group/btn sm:hidden"
-                    aria-label="Book a Meeting"
+                    aria-label={isGerman ? "Erstgespräch buchen" : "Book a Meeting"}
                   >
                     <div className="absolute -inset-0.5 bg-gradient-to-r from-red-600 to-red-800 rounded-full opacity-0 group-hover/btn:opacity-100 transition-opacity duration-300 blur-sm" />
                     <div className="relative w-10 h-10 bg-gradient-to-r from-red-600 to-red-700 rounded-full flex items-center justify-center shadow-lg shadow-red-600/20">
@@ -481,6 +517,33 @@ export default function Navbar() {
                   className="my-6 border-t border-red-600/10 origin-left"
                 />
 
+                {/* Mobile DE / EN Switch */}
+                <div className="mb-4 flex items-center justify-between rounded-xl border border-gray-200 bg-gray-50 px-3 py-2">
+                  <span className="font-['Manrope'] text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    {isGerman ? 'Sprache' : 'Language'}
+                  </span>
+                  <div className="inline-flex items-center rounded-lg border border-gray-200 bg-white p-0.5 text-xs font-semibold">
+                    <Link
+                      href={enHref}
+                      onClick={() => setIsOpen(false)}
+                      className={`rounded-md px-2.5 py-1 transition ${
+                        !isGerman ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      EN
+                    </Link>
+                    <Link
+                      href={deHref}
+                      onClick={() => setIsOpen(false)}
+                      className={`rounded-md px-2.5 py-1 transition ${
+                        isGerman ? 'bg-red-600 text-white' : 'text-gray-600 hover:text-gray-900'
+                      }`}
+                    >
+                      DE
+                    </Link>
+                  </div>
+                </div>
+
                 {/* Book Meeting button inside drawer */}
                 <motion.div
                   custom={navLinks.length}
@@ -490,7 +553,7 @@ export default function Navbar() {
                   exit="exit"
                 >
                   <Link
-                    href="/contact"
+                    href={isGerman ? "/de/kontakt" : "/contact"}
                     onClick={() => setIsOpen(false)}
                     className="sm:hidden block"
                   >
@@ -499,7 +562,7 @@ export default function Navbar() {
                       variant="primary"
                       className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 text-base sm:text-lg"
                     >
-                      Book a Meeting
+                      {isGerman ? "Projekt anfragen" : "Book a Meeting"}
                     </GlowingButton>
                   </Link>
                 </motion.div>
