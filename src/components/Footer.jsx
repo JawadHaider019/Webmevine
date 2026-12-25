@@ -16,6 +16,7 @@ import {
 } from "react-icons/fi";
 import { FaWhatsapp, FaTiktok } from "react-icons/fa";
 import { useCookieConsent } from "@/components/CookieConsentProvider";
+import { LEGAL_LIVE } from "@/lib/i18nRoutes";
 
 export default function Footer() {
   const pathname = usePathname() || '';
@@ -658,14 +659,14 @@ export default function Footer() {
                       Datenschutz
                     </Link>
                   </>
-                ) : (
+                ) : LEGAL_LIVE ? (
                   <Link
                     href="/privacy-policy"
                     className="font-['Manrope'] text-xs text-gray-500 hover:text-red-600 underline underline-offset-4 transition-colors"
                   >
                     Privacy Policy
                   </Link>
-                )}
+                ) : null}
 
                 <button
                   type="button"

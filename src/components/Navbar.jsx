@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import GlowingButton from './GlowingButton';
 import { serviceNavGroups } from '@/data/serviceNav';
-import { getAlternatePath, isGermanPath } from '@/lib/i18nRoutes';
+import { GERMAN_LIVE, getAlternatePath, isGermanPath } from '@/lib/i18nRoutes';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -244,29 +244,31 @@ export default function Navbar() {
 
                 {/* DE / EN Switch + Book Meeting */}
                 <div className="flex items-center gap-2">
-                  {/* Desktop DE / EN Switch */}
-                  <div
-                    className="hidden sm:inline-flex items-center rounded-full border border-gray-200 bg-gray-100 p-0.5 text-xs font-semibold"
-                    role="group"
-                    aria-label="Language switch"
-                  >
-                    <Link
-                      href={enHref}
-                      className={`rounded-full px-2.5 py-1 transition ${
-                        !isGerman ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'
-                      }`}
+                  {/* Desktop DE / EN Switch (hidden until German legal pages are live) */}
+                  {GERMAN_LIVE && (
+                    <div
+                      className="hidden sm:inline-flex items-center rounded-full border border-gray-200 bg-gray-100 p-0.5 text-xs font-semibold"
+                      role="group"
+                      aria-label="Language switch"
                     >
-                      EN
-                    </Link>
-                    <Link
-                      href={deHref}
-                      className={`rounded-full px-2.5 py-1 transition ${
-                        isGerman ? 'bg-red-600 text-white' : 'text-gray-600 hover:text-gray-900'
-                      }`}
-                    >
-                      DE
-                    </Link>
-                  </div>
+                      <Link
+                        href={enHref}
+                        className={`rounded-full px-2.5 py-1 transition ${
+                          !isGerman ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'
+                        }`}
+                      >
+                        EN
+                      </Link>
+                      <Link
+                        href={deHref}
+                        className={`rounded-full px-2.5 py-1 transition ${
+                          isGerman ? 'bg-red-600 text-white' : 'text-gray-600 hover:text-gray-900'
+                        }`}
+                      >
+                        DE
+                      </Link>
+                    </div>
+                  )}
 
                   {/* Desktop & Tablet: Text button */}
                   <Link
@@ -517,32 +519,34 @@ export default function Navbar() {
                   className="my-6 border-t border-red-600/10 origin-left"
                 />
 
-                {/* Mobile DE / EN Switch */}
-                <div className="mb-4 flex items-center justify-between rounded-xl border border-gray-200 bg-gray-50 px-3 py-2">
-                  <span className="font-['Manrope'] text-xs font-semibold uppercase tracking-wider text-gray-500">
-                    {isGerman ? 'Sprache' : 'Language'}
-                  </span>
-                  <div className="inline-flex items-center rounded-lg border border-gray-200 bg-white p-0.5 text-xs font-semibold">
-                    <Link
-                      href={enHref}
-                      onClick={() => setIsOpen(false)}
-                      className={`rounded-md px-2.5 py-1 transition ${
-                        !isGerman ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'
-                      }`}
-                    >
-                      EN
-                    </Link>
-                    <Link
-                      href={deHref}
-                      onClick={() => setIsOpen(false)}
-                      className={`rounded-md px-2.5 py-1 transition ${
-                        isGerman ? 'bg-red-600 text-white' : 'text-gray-600 hover:text-gray-900'
-                      }`}
-                    >
-                      DE
-                    </Link>
+                {/* Mobile DE / EN Switch (hidden until German legal pages are live) */}
+                {GERMAN_LIVE && (
+                  <div className="mb-4 flex items-center justify-between rounded-xl border border-gray-200 bg-gray-50 px-3 py-2">
+                    <span className="font-['Manrope'] text-xs font-semibold uppercase tracking-wider text-gray-500">
+                      {isGerman ? 'Sprache' : 'Language'}
+                    </span>
+                    <div className="inline-flex items-center rounded-lg border border-gray-200 bg-white p-0.5 text-xs font-semibold">
+                      <Link
+                        href={enHref}
+                        onClick={() => setIsOpen(false)}
+                        className={`rounded-md px-2.5 py-1 transition ${
+                          !isGerman ? 'bg-gray-900 text-white' : 'text-gray-600 hover:text-gray-900'
+                        }`}
+                      >
+                        EN
+                      </Link>
+                      <Link
+                        href={deHref}
+                        onClick={() => setIsOpen(false)}
+                        className={`rounded-md px-2.5 py-1 transition ${
+                          isGerman ? 'bg-red-600 text-white' : 'text-gray-600 hover:text-gray-900'
+                        }`}
+                      >
+                        DE
+                      </Link>
+                    </div>
                   </div>
-                </div>
+                )}
 
                 {/* Book Meeting button inside drawer */}
                 <motion.div

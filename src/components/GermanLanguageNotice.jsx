@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { X } from 'lucide-react';
-import { getAlternatePath, isGermanPath } from '@/lib/i18nRoutes';
+import { GERMAN_LIVE, getAlternatePath, isGermanPath } from '@/lib/i18nRoutes';
 
 const DISMISS_KEY = 'wm_de_notice_dismissed';
 
@@ -17,7 +17,7 @@ export default function GermanLanguageNotice() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (isGermanPath(pathname) || pathname === '/admin' || pathname.startsWith('/admin/')) {
+    if (!GERMAN_LIVE || isGermanPath(pathname) || pathname === '/admin' || pathname.startsWith('/admin/')) {
       setVisible(false);
       return;
     }

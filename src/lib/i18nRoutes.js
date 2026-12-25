@@ -1,7 +1,8 @@
 export const SITE_URL = 'https://webmavien.com';
 
-// Flip to `true` when the German section is ready to be indexed and listed in sitemap.xml.
+// Flip to `true` when the German section and legal pages are ready to go live.
 export const GERMAN_LIVE = false;
+export const LEGAL_LIVE = false;
 
 export const BILINGUAL_ROUTES = [
   { en: '/', de: '/de' },
